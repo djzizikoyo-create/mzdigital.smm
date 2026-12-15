@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MZ DIGITAL — Jasa Desain Konten, Kelola Sosmed & Website Profesional</title>
+<meta name="description" content="Bikin akun bisnismu lebih dipercaya tanpa begadang ngonten. Layanan desain konten feed/story, manajemen sosial media, setup Meta & TikTok Ads resmi, serta pembuatan website profesional mulai Rp 150rb.">
+<meta name="keywords" content="MZ Digital, jasa desain konten, jasa kelola sosmed, jasa admin instagram, setup iklan meta ads, jasa pembuatan website murah, landing page profesional">
+<meta name="author" content="MZ DIGITAL">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0057FF">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230057FF'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MZ DIGITAL">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://mz-digital.vercel.app/">
+<meta property="og:title" content="MZ DIGITAL — Layanan Kreatif & Website Profesional">
+<meta property="og:description" content="Desain konten, kelola sosmed, setup iklan resmi, & website profesional (Free Hosting + Domain .id/.com). Order rapi, respon cepat!">
+<meta property="og:image" content="https://mz-digital.vercel.app/og-banner.jpg">
+<meta property="og:image:secure_url" content="https://mz-digital.vercel.app/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MZ DIGITAL — Layanan Kreatif & Website Profesional">
+<meta name="twitter:description" content="Desain konten, kelola sosmed, setup iklan resmi, & website profesional mulai Rp 150.000.">
+<meta name="twitter:image" content="https://mz-digital.vercel.app/og-banner.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "MZ DIGITAL",
+  "url": "https://mz-digital.vercel.app/",
+  "description": "Layanan kreatif digital meliputi desain konten sosial media, manajemen akun sosmed, setup iklan resmi Meta/TikTok Ads, dan pembuatan website profesional.",
+  "priceRange": "Rp 150.000 - Rp 749.000",
+  "areaServed": "ID",
+  "telephone": "+6288742748277"
+}
+</script>
+
+<style>
+  :root {
+    --blue: #0057FF;
+    --blue-dark: #0041C4;
+    --black: #111111;
+    --bg: #F4F7FF;
+    --gray: #555555;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--black);
+    line-height: 1.5;
+  }
+  .hero {
+    background: var(--black);
+    color: #fff;
+    padding: 64px 20px 72px;
+    text-align: center;
+  }
+  .hero span {
+    background: var(--blue);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 38px);
+    margin: 18px 0 12px;
+    line-height: 1.25;
+  }
+  .hero h1 b { color: #4D8DFF; }
+  .hero p {
+    opacity: 0.85;
+    max-width: 580px;
+    margin: 0 auto 24px;
+    font-size: 15px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn, .btn2 {
+    padding: 14px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: 0;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn { background: var(--blue); color: #fff; }
+  .btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
+  .btn2 { background: #fff; color: var(--black); }
+  .btn2:hover { background: #eaeaea; transform: translateY(-2px); }
+  .paket {
+    display: flex;
+    gap: 18px;
+    padding: 36px 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1320px;
+    margin: -30px auto 0;
+  }
+  .card {
+    background: #fff;
+    padding: 26px 22px;
+    border-radius: 18px;
+    width: 295px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card.best {
+    border: 2.5px solid var(--blue);
+    position: relative;
+  }
+  .badge-best {
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .card h3 { margin: 0; font-size: 19px; }
+  .price {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 14px 0;
+    color: var(--blue);
+  }
+  .price small {
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 500;
+    display: block;
+    margin-top: 2px;
+  }
+  .card ul {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-left: 18px;
+    margin: 0 0 20px;
+    flex-grow: 1;
+  }
+  .card button {
+    background: var(--black);
+    color: #fff;
+    border: 0;
+    padding: 13px;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: opacity 0.2s;
+  }
+  .card button:hover { opacity: 0.9; }
+  .card.best button { background: var(--blue); }
+
+  /* Platform Support Section */
+  .platforms {
+    max-width: 820px;
+    margin: 10px auto 34px;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .platforms h3 {
+    font-size: 16px;
+    color: var(--gray);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .platform-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .plat-badge {
+    background: #fff;
+    border: 1px solid #e1e8f8;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .plat-badge:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-2px);
+  }
+
+  .portofolio {
+    background: #fff;
+    padding: 42px 20px;
+    text-align: center;
+    border-top: 1px solid #e6ebf5;
+    border-bottom: 1px solid #e6ebf5;
+  }
+  .portofolio h2 { margin: 0 0 10px; }
+  .portofolio p { color: var(--gray); max-width: 580px; margin: 0 auto 20px; }
+  .info {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .info h2 { text-align: center; margin-bottom: 16px; }
+  .info-box {
+    background: #fff;
+    padding: 22px 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+  .refill-alert {
+    background: #FFF6F6;
+    border: 1px solid #FFD6D6;
+    border-left: 4px solid #E53935;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    color: #333;
+    font-size: 13px;
+  }
+  .refill-alert b.danger { color: #C62828; }
+
+  #chatBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--blue);
+    color: #fff;
+    border: 0;
+    padding: 14px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 99;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 6px 20px rgba(0,87,255,0.4);
+  }
+  #chatBox {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 375px;
+    max-width: 93vw;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 100;
+  }
+  #chatHeader {
+    background: var(--black);
+    color: #fff;
+    padding: 14px 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #chatHeader small { color: #4D8DFF; font-weight: 500; }
+  #closeChat {
+    background: none;
+    border: 0;
+    color: #aaa;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  #chatBody {
+    padding: 14px;
+    height: 360px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #fafcff;
+  }
+  .msg {
+    padding: 10px 13px;
+    border-radius: 14px;
+    max-width: 86%;
+    word-wrap: break-word;
+    line-height: 1.55;
+  }
+  .ai {
+    background: #EAF0FF;
+    color: #111;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .user {
+    background: var(--blue);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .chip {
+    background: #fff;
+    border: 1px solid #cdd9f5;
+    color: var(--blue-dark);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+  #chatInput { display: flex; border-top: 1px solid #eee; background: #fff; }
+  #chatInput input { flex: 1; padding: 12px 14px; border: 0; outline: none; font-size: 14px; }
+  #chatInput button { border: 0; background: var(--blue); color: #fff; padding: 0 18px; cursor: pointer; font-weight: 700; }
+  .wa-btn {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px 14px;
+    background: #25D366;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  }
+  .wa-btn:hover { background: #1ebe5d; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span>MZ DIGITAL</span>
+  <h1>Bikin Akunmu Kelihatan <b>Lebih Dipercaya</b><br>Tanpa Harus Begadang Ngonten</h1>
+  <p>Desain konten, kelola sosmed, setup iklan resmi, & website profesional. Order rapi, respon cepet, hasil awet.</p>
+  <div class="hero-btns">
+    <button class="btn" onclick="openChat()">💬 Tanya AI Asisten</button>
+    <a class="btn2" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">🎨 Lihat Portofolio</a>
+  </div>
+</div>
+
+<div class="paket">
+  <div class="card">
+    <h3>Desain Konten</h3>
+    <div class="price">Rp 150.000</div>
+    <ul>
+      <li>10 Desain Feed / Story</li>
+      <li>Caption + Hashtag</li>
+      <li>Revisi 2x</li>
+      <li>Estimasi 2-3 Hari</li>
+    </ul>
+    <button onclick="pilihPaket('Desain Konten - Rp 150.000')">Pilih Desain Konten</button>
+  </div>
+
+  <div class="card best">
+    <div><span class="badge-best">⭐ PALING LARIS</span></div>
+    <h3>Kelola Sosmed</h3>
+    <div class="price">Rp 500.000 <small>/ Bulan</small></div>
+    <ul>
+      <li>Posting 12x / Bulan</li>
+      <li>Desain + Caption</li>
+      <li>Jadwal Posting Rapi</li>
+      <li>Laporan Bulanan</li>
+    </ul>
+    <button onclick="pilihPaket('Kelola Sosmed - Rp 500.000 / Bulan')">Pilih Kelola Sosmed</button>
+  </div>
+
+  <div class="card">
+    <h3>Setup Iklan Resmi</h3>
+    <div class="price">Rp 250.000</div>
+    <ul>
+      <li>Setup Meta / TikTok Ads</li>
+      <li>Targeting Audiens</li>
+      <li>1x Materi Iklan</li>
+      <li>Panduan Budget</li>
+    </ul>
+    <button onclick="pilihPaket('Setup Iklan Resmi - Rp 250.000')">Pilih Setup Iklan</button>
+  </div>
+
+  <div class="card" style="border: 2px solid #111">
+    <h3>🌐 Website Profesional</h3>
+    <div class="price">Rp 749.000 <small>Free Hosting 1 Thn + Domain .id / .com</small></div>
+    <ul>
+      <li>Website / Landing Page Profesional</li>
+      <li>Free Hosting 1 Tahun</li>
+      <li>Free Domain .id / .com</li>
+      <li>Desain Sesuai Brand Kamu</li>
+      <li>Estimasi 3-7 Hari Kerja</li>
+    </ul>
+    <button onclick="pilihPaket('Website Profesional - Rp 749.000')">Pilih Website Profesional</button>
+  </div>
+</div>
+
+<!-- Platform Support -->
+<div class="platforms">
+  <h3>Mendukung Optimasi & Layanan Berbagai Platform Digital:</h3>
+  <div class="platform-grid">
+    <span class="plat-badge" onclick="tanyaPlatform('Instagram')">📸 Instagram</span>
+    <span class="plat-badge" onclick="tanyaPlatform('TikTok')">🎵 TikTok</span>
+    <span class="plat-badge" onclick="tanyaPlatform('Facebook')">📘 Facebook</span>
+    <span class="plat-badge" onclick="tanyaPlatform('YouTube')">▶️ YouTube</span>
+    <span class="plat-badge" onclick="tanyaPlatform('Spotify')">🎧 Spotify</span>
+    <span class="plat-badge" onclick="tanyaPlatform('X (Twitter)')">𝕏 X / Twitter</span>
+    <span class="plat-badge" onclick="tanyaPlatform('Telegram')">✈️ Telegram</span>
+    <span class="plat-badge" onclick="tanyaPlatform('Shopee')">🛍️ Shopee</span>
+    <span class="plat-badge" onclick="tanyaPlatform('WhatsApp')">💬 WhatsApp</span>
+    <span class="plat-badge" onclick="tanyaPlatform('Threads')">🧵 Threads</span>
+  </div>
+</div>
+
+<div class="portofolio" id="karya">
+  <h2>🎨 Karya MZ DIGITAL</h2>
+  <p>Lihat contoh karya desain, konten, dan website yang udah kita kerjain. Semua ada di portofolio resmi MZ DIGITAL.</p>
+  <a class="btn" style="display:inline-block" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">Buka Portofolio Lengkap →</a>
+</div>
+
+<div class="info">
+  <h2>Cara Order & Ketentuan Layanan</h2>
+  <div class="info-box">
+    <p><b>1.</b> Pilih paket di atas atau konsultasi lewat AI asisten.<br>
+    <b>2.</b> Ceritakan kebutuhan & kirim link akun / nama brand kamu.<br>
+    <b>3.</b> Pembayaran via QRIS / Transfer Bank, order langsung diproses.</p>
+    <hr style="border:0;border-top:1px solid #eee;margin:14px 0">
+    <p style="margin:0;color:#555"><b>Ketentuan Website:</b> Domain .id / .com menyesuaikan ketersediaan nama. Gratis biaya hosting tahun pertama. Termasuk revisi desain maksimal 2x.</p>
+    
+    <div class="refill-alert">
+      <b class="danger">⚠️ PENTING — Ketentuan Garansi & Refill Layanan Sosmed:</b><br>
+      • <b>Follow Up & Request Refill:</b> Jika tidak ada follow up dari member kepada CS setelah laporan, request refill dianggap sudah masuk. Kami hanya menerima request refill, bukan memantau jumlah refill terpenuhi secara berkala.<br>
+      • <b>Dilarang Double Order:</b> Selama proses refill belum selesai, dilarang order ulang ke link yang sama atau <b>garansi hangus / tidak dapat di-refill</b>.<br>
+      • <b>Syarat Akun:</b> Akun di-<b>private</b> = tidak bisa refill. Akun <b>diubah username-nya</b> = tidak bisa refill.<br>
+      • <b>Masa Garansi:</b> Request refill tidak berlaku jika masa garansi sudah habis (expired).
+    </div>
+  </div>
+</div>
+
+<button id="chatBtn" onclick="toggleChat()">💬 Tanya MinZ AI</button>
+
+<div id="chatBox">
+  <div id="chatHeader">
+    <div>MinZ AI <small>• Asisten MZ DIGITAL</small></div>
+    <button id="closeChat" onclick="toggleChat()">✕</button>
+  </div>
+  <div id="chatBody"></div>
+  <div id="chatInput">
+    <input id="inputMsg" placeholder="Tanya harga, aturan refill, ide konten..." onkeypress="if(event.key==='Enter') sendMsg()">
+    <button onclick="sendMsg()">Kirim</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// KNOWLEDGE BASE RESMI MZ DIGITAL (REFERENSI DATA UTAMA)
+// ============================================================
+const noWA = "6288742748277";
+const linkPortofolio = "https://mz-present-portofolio-layanan-kreat.vercel.app/";
+
+const MZ_DATA = {
+  brand: "MZ DIGITAL",
+  pembayaran: "QRIS atau Transfer Bank (order langsung diproses setelah konfirmasi)",
+  platforms: ["Instagram", "TikTok", "Facebook", "YouTube", "Spotify", "X (Twitter)", "Telegram", "Shopee", "WhatsApp", "Threads"],
+  paket: {
+    desain: {
+      nama: "Desain Konten",
+      harga: "Rp 150.000",
+      detail: [
+        "10 Desain Feed / Story",
+        "Sudah termasuk Caption + Hashtag",
+        "Revisi desain maksimal 2x",
+        "Estimasi pengerjaan 2–3 hari"
+      ],
+      cocokUntuk: "Yang butuh stok konten rapi siap posting dalam waktu cepat tanpa pusing mikirin desain & copywriting."
+    },
+    sosmed: {
+      nama: "Kelola Sosmed (⭐ PALING LARIS)",
+      harga: "Rp 500.000 / Bulan",
+      detail: [
+        "Posting rutin 12x per bulan (rata-rata 3x seminggu)",
+        "Sudah termasuk Desain + Caption",
+        "Jadwal posting rapi & konsisten",
+        "Laporan bulanan performa akun"
+      ],
+      cocokUntuk: "Pebisnis atau kreator sibuk yang nggak mau begadang ngonten dan pengen akunnya aktif terurus tiap minggu."
+    },
+    iklan: {
+      nama: "Setup Iklan Resmi",
+      harga: "Rp 250.000",
+      detail: [
+        "Setup Meta Ads (Instagram / Facebook) atau TikTok Ads",
+        "Riset & Targeting Audiens tertarget",
+        "Bonus 1x Materi Iklan siap tayang",
+        "Panduan pengaturan budget iklan biar nggak boncos"
+      ],
+      cocokUntuk: "Yang mau iklannya jalan resmi, tepat sasaran, dan lebih aman dari salah setting."
+    },
+    website: {
+      nama: "Website Profesional",
+      harga: "Rp 749.000",
+      detail: [
+        "Website / Landing Page Profesional sesuai identitas brand",
+        "GRATIS Hosting 1 Tahun penuh",
+        "GRATIS Domain (.id atau .com) menyesuaikan ketersediaan nama",
+        "Revisi desain maksimal 2x",
+        "Estimasi pengerjaan 3–7 hari kerja"
+      ],
+      cocokUntuk: "Bisnis, UMKM, atau personal brand yang pengen tampil jauh lebih kredibel dan gampang closing lewat link profesional."
+    }
+  }
+};
+
+let chatStarted = false;
+let orderMode = false;
+let orderStep = 0;
+let orderData = { paket: '', kebutuhan: '', brand: '' };
+
+function toggleChat() {
+  const b = document.getElementById('chatBox');
+  const isOpen = b.style.display === 'flex';
+  b.style.display = isOpen ? 'none' : 'flex';
+  if (!isOpen && !chatStarted) {
+    chatStarted = true;
+    aiSay(`Halo Kak! 👋 Aku <b>MinZ</b>, asisten virtual <b>MZ DIGITAL</b>.<br><br>Mau tanya detail paket, platform yang didukung, aturan garansi/refill, minta ide konten, atau langsung order? Bebas ketik aja ya Kak!`);
+    showQuickChips([
+      "📋 Semua Paket & Harga",
+      "📱 Platform yang Didukung",
+      "⚠️ Aturan Garansi & Refill",
+      "✍️ Minta Ide Konten",
+      "🌐 Tanya Detail Website"
+    ]);
+  }
+}
+
+function openChat() {
+  const b = document.getElementById('chatBox');
+  if (b.style.display !== 'flex') toggleChat();
+}
+
+function tanyaPlatform(namaPlat) {
+  openChat();
+  userSay(`Layanan untuk ${namaPlat} ada apa aja kak?`);
+  setTimeout(() => {
+    generateSmartReply(`layanan platform ${namaPlat}`);
+  }, 250);
+}
+
+function aiSay(htmlText) {
+  const b = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.innerHTML = htmlText;
+  b.appendChild(div);
+  b.scrollTop = b.scrollHeight;
+}
+
+function userSay(plainText) {
+  const b = document.getElementById('chatBody');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = plainText;
+  b.appendChild(div);
+  b.scrollTop = b.scrollHeight;
+}
+
+function showQuickChips(labels) {
+  const b = document.getElementById('chatBody');
+  const wrap = document.createElement('div');
+  wrap.className = 'quick-chips';
+  labels.forEach(label => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = label;
+    btn.onclick = () => {
+      document.getElementById('inputMsg').value = label;
+      sendMsg();
+    };
+    wrap.appendChild(btn);
+  });
+  b.appendChild(wrap);
+  b.scrollTop = b.scrollHeight;
+}
+
+function pilihPaket(namaPaket) {
+  const b = document.getElementById('chatBox');
+  if (b.style.display !== 'flex') {
+    b.style.display = 'flex';
+    chatStarted = true;
+  }
+  orderMode = true;
+  orderStep = 1;
+  orderData = { paket: namaPaket, kebutuhan: '', brand: '' };
+  aiSay(`Siap Kak! Pilihan mantap: <b>${namaPaket}</b> ✨<br><br>Boleh ceritain singkat <b>kebutuhan / jenis bisnis</b> Kakak biar tim kita kebayang konsepnya?`);
+}
+
+function renderCardPaket(key) {
+  const p = MZ_DATA.paket[key];
+  const listHTML = p.detail.map(item => `• ${item}`).join('<br>');
+  return `<b>${p.nama} — ${p.harga}</b><br>${listHTML}<br><i>💡 ${p.cocokUntuk}</i>`;
+}
+
+// ============================================================
+// OTAK AI ASISTEN SERBA BISA (NATURAL LANGUAGE + KNOWLEDGE BASE)
+// ============================================================
+function generateSmartReply(rawInput) {
+  const q = rawInput.toLowerCase().trim();
+
+  if (orderMode && (q.includes('batal') || q.includes('gak jadi') || q.includes('nanti dulu') || q.includes('tanya dulu') || q.includes('ulang'))) {
+    orderMode = false;
+    orderStep = 0;
+    aiSay("Oke siap Kak, nggak masalah! Santai aja, silakan tanya-tanya dulu sepuasnya ya 😊");
+    showQuickChips(["📋 Lihat Semua Paket", "⚠️ Aturan Garansi & Refill", "🎨 Lihat Portofolio"]);
+    return;
+  }
+
+  if (orderMode) {
+    if (q.includes('berapa') || q.includes('harga') || q.includes('revisi') || q.includes('lama') || q.includes('bayar') || q.includes('refill') || q.includes('garansi')) {
+      answerGeneralKnowledge(q, rawInput);
+      aiSay(`Kalau udah jelas, boleh lanjut infoin <b>${orderStep === 1 ? 'kebutuhan/konsep bisnis' : 'nama brand / link akun'}</b> Kakak ya biar langsung MinZ bikinin format ordernya 😊`);
+      return;
+    }
+
+    if (orderStep === 1) {
+      orderData.kebutuhan = rawInput;
+      orderStep = 2;
+      aiSay(`Noted Kak! 👍 Sekarang boleh infoin <b>nama brand / link akun sosmed</b> Kakak? (Pastikan akun tidak di-private ya Kak. Kalau order website, sekalian tulis nama domain <b>.id / .com</b> yang diincar).`);
+      return;
+    }
+
+    if (orderStep === 2) {
+      orderData.brand = rawInput;
+      orderMode = false;
+      orderStep = 0;
+      const waText = `Halo MZ DIGITAL, saya mau order:\n\n• Paket: ${orderData.paket}\n• Kebutuhan: ${orderData.kebutuhan}\n• Brand / Link: ${orderData.brand}`;
+      const waUrl = `https://wa.me/${noWA}?text=${encodeURIComponent(waText)}`;
+      aiSay(`Beres Kak! Ini ringkasan order Kakak:<br><br>
+        📦 <b>Paket:</b> ${orderData.paket}<br>
+        📝 <b>Kebutuhan:</b> ${orderData.kebutuhan}<br>
+        🏷️ <b>Brand / Link:</b> ${orderData.brand}<br>
+        💳 <b>Pembayaran:</b> QRIS / Transfer Bank<br><br>
+        Klik tombol hijau di bawah biar langsung terhubung ke WhatsApp Admin MZ DIGITAL dan langsung diproses:
+        <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">📲 Lanjut Proses & Bayar via WhatsApp</a>`);
+      showQuickChips(["🔄 Ubah Paket", "📋 Lihat Paket Lain"]);
+      return;
+    }
+  }
+
+  answerGeneralKnowledge(q, rawInput);
+}
+
+function answerGeneralKnowledge(q, rawInput = "") {
+  // 1. ATURAN REFILL & GARANSI
+  if (q.includes('refill') || q.includes('garansi') || q.includes('drop') || q.includes('turun') || q.includes('private') || q.includes('privat') || q.includes('ganti username') || q.includes('ubah username') || q.includes('hangus') || q.includes('follow up')) {
+    aiSay(`Ini ketentuan resmi <b>Garansi & Refill</b> di <b>MZ DIGITAL</b> ya Kak, wajib diperhatikan biar garansi aman:<br><br>
+      1️⃣ <b>Follow Up ke CS:</b> Kedepan silakan follow up kembali ke CS. Jika tidak ada follow up dari member kepada CS, kami menganggap request refill sudah masuk.<br>
+      2️⃣ <b>Dilarang Order Ulang ke Link Sama:</b> Selama proses refill belum selesai, <b>tidak diperbolehkan order ulang ke link yang sama</b> atau garansi otomatis <b>hangus / tidak dapat di-refill</b> karena dianggap sudah naik sesuai jumlah orderan.<br>
+      3️⃣ <b>Akun Private = Tidak Bisa Refill</b> (pastikan akun selalu publik).<br>
+      4️⃣ <b>Akun Diubah Username-nya = Tidak Bisa Refill</b>.<br>
+      5️⃣ <b>Masa Garansi Expired:</b> Request refill tidak dapat dilakukan jika masa garansi sudah habis. Kami hanya menerima request, bukan memantau jumlah refill terpenuhi secara berkala.<br><br>
+      Kalau Kakak mau ajukan request refill atau follow up status order, bisa langsung klik tombol ke CS WhatsApp di bawah ini ya Kak 👇
+      <a class="wa-btn" href="https://wa.me/${noWA}?text=${encodeURIComponent('Halo CS MZ DIGITAL, saya mau follow up / request refill untuk orderan saya.')}" target="_blank" rel="noopener">📲 Follow Up / Request Refill ke CS</a>`);
+    return;
+  }
+
+  // 2. DAFTAR PLATFORM YANG DIDUKUNG
+  if (q.includes('platform') || q.includes('sosmed apa') || q.includes('instagram') || q.includes('tiktok') || q.includes('youtube') || q.includes('spotify') || q.includes('telegram') || q.includes('shopee') || q.includes('threads') || q.includes('twitter')) {
+    const waPlat = `https://wa.me/${noWA}?text=${encodeURIComponent("Halo MZ DIGITAL, saya mau tanya layanan untuk platform: " + rawInput)}`;
+    aiSay(`Untuk layanan digital & optimasi sosmed di <b>MZ DIGITAL</b>, kita mendukung berbagai platform populer Kak:<br><br>
+      📸 <b>Instagram</b> & 🧵 <b>Threads</b><br>
+      🎵 <b>TikTok</b> & ▶️ <b>YouTube</b><br>
+      📘 <b>Facebook</b> & 𝕏 <b>X (Twitter)</b><br>
+      🎧 <b>Spotify</b> & ✈️ <b>Telegram</b><br>
+      🛍️ <b>Shopee</b> & 💬 <b>WhatsApp</b><br><br>
+      Kakak bisa ambil paket <b>Desain Konten (150rb)</b>, <b>Kelola Sosmed (500rb/bln)</b>, <b>Setup Iklan (250rb)</b>, atau konsultasi kebutuhan spesifik platform ke CS kami ya!
+      <a class="wa-btn" href="${waPlat}" target="_blank" rel="noopener">📲 Tanya Layanan Platform Ini via WA</a>`);
+    showQuickChips(["📋 Lihat Semua Paket", "⚠️ Cek Aturan Refill"]);
+    return;
+  }
+
+  // Sapaan & basa-basi natural
+  if (/^(halo|hai|hi|pagi|siang|sore|malam|assalamualaikum|p|tes|test)\b/.test(q) && q.length < 25) {
+    aiSay(`Halo Kak! Selamat datang di <b>MZ DIGITAL</b> 🙌<br>Ada yang bisa MinZ bantu hari ini? Mau cek harga layanan, tanya platform yang didukung, cek ketentuan garansi/refill, atau butuh website profesional?`);
+    showQuickChips(["📋 Semua Paket & Harga", "📱 Platform yang Didukung", "⚠️ Aturan Garansi & Refill"]);
+    return;
+  }
+
+  // Ucapan terima kasih
+  if (q.includes('makasih') || q.includes('terima kasih') || q.includes('thanks') || q.includes('oke siap') || q.includes('mantap')) {
+    aiSay(`Sama-sama Kak! Senang bisa bantu 😊 Kalau sewaktu-waktu siap eksekusi biar nggak capek begadang ngonten lagi, tinggal klik tombol order di bawah atau chat MinZ lagi ya!`);
+    showQuickChips(["🚀 Mau Order Sekarang", "🎨 Lihat Portofolio"]);
+    return;
+  }
+
+  // Portofolio / Contoh Karya
+  if (q.includes('portofolio') || q.includes('portfolio') || q.includes('contoh karya') || q.includes('hasil kerja') || q.includes('lihat contoh')) {
+    aiSay(`Tentu Kak! Semua contoh hasil desain feed/story, manajemen sosmed, dan website yang pernah kita kerjain ada di halaman portofolio resmi kita.<br><br>
+      👉 <a href="${linkPortofolio}" target="_blank" rel="noopener" style="color:#0057FF;font-weight:700">Buka Portofolio Lengkap MZ DIGITAL →</a><br><br>
+      Gimana Kak, ada gaya desain atau konsep tertentu yang lagi Kakak incar?`);
+    showQuickChips(["🚀 Langsung Order", "📋 Cek Daftar Harga"]);
+    return;
+  }
+
+  // Minta ide konten / caption / copywriting gratis
+  if (q.includes('ide konten') || q.includes('caption') || q.includes('contoh teks') || q.includes('copywriting') || q.includes('bingung posting')) {
+    aiSay(`Boleh banget Kak! Nih MinZ kasih contoh formula <b>Caption Jualan Anti-Skip</b> yang biasa tim MZ DIGITAL pakai:<br><br>
+      <i>"Masih sering pusing mikirin [masalah audiens]? Tenang, sekarang ada [Nama Produk/Jasa] yang bikin urusan beres lebih cepat & rapi! ✨ Yuk cek slide terakhir buat lihat hasilnya 👉"</i><br><br>
+      Kalau Kakak mau dibikinin <b>10 desain feed/story lengkap sama caption & hashtag-nya</b> tanpa capek mikir, paket <b>Desain Konten (Rp 150.000)</b> cocok banget lho! Mau MinZ bantu buatin ide khusus buat bisnis Kakak? Sebutin aja bidang usahanya apa 😉`);
+    showQuickChips(["Order Desain Konten (150rb)", "Order Kelola Sosmed (500rb)"]);
+    return;
+  }
+
+  // Konsultasi / Bingung pilih paket / Curhat bisnis sepi
+  if (q.includes('bingung') || q.includes('rekomendasi') || q.includes('cocok') || q.includes('sepi') || q.includes('saran') || q.includes('konsultasi') || q.includes('mulai dari')) {
+    aiSay(`Sini MinZ bantu pilihin yang paling pas sesuai kondisi bisnis Kakak sekarang:<br><br>
+      1️⃣ <b>Baru mulai / butuh tampilan rapi cepat:</b> Ambil <b>Desain Konten (Rp 150rb)</b> — dapat 10 desain + caption.<br>
+      2️⃣ <b>Sibuk & nggak sempat pegang sosmed:</b> Ambil <b>Kelola Sosmed (Rp 500rb/bln)</b> ⭐ — beres dari desain, caption, sampai jadwal posting 12x/bulan.<br>
+      3️⃣ <b>Pengen cepat dapet pembeli/leads:</b> Ambil <b>Setup Iklan Resmi (Rp 250rb)</b> buat Meta/TikTok Ads.<br>
+      4️⃣ <b>Biar kelihatan bonafide & terpercaya:</b> Ambil <b>Website Profesional (Rp 749rb)</b> udah gratis domain .id/.com + hosting 1 tahun.<br><br>
+      Bisnis Kakak sekarang bergerak di bidang apa nih? Biar MinZ kasih saran lebih spesifik 👇`);
+    showQuickChips(["Order Kelola Sosmed", "Order Website", "Order Desain Konten"]);
+    return;
+  }
+
+  // Detail Spesifik: WEBSITE
+  if (q.includes('web') || q.includes('landing page') || q.includes('domain') || q.includes('hosting') || q.includes('749')) {
+    aiSay(`${renderCardPaket('website')}<br><br>
+      <b>📌 Catatan Ketentuan:</b><br>
+      • Nama domain <b>.id / .com</b> menyesuaikan ketersediaan ya Kak.<br>
+      • Gratis biaya hosting untuk tahun pertama.<br>
+      • Sudah termasuk revisi desain maksimal 2x.`);
+    showQuickChips(["Order Website Profesional", "Tanya Paket Lain"]);
+    return;
+  }
+
+  // Detail Spesifik: KELOLA SOSMED
+  if (q.includes('kelola') || q.includes('sosmed') || q.includes('admin') || q.includes('bulanan') || q.includes('500')) {
+    aiSay(`${renderCardPaket('sosmed')}<br><br>
+      Ini paket <b>⭐ Paling Laris</b> di MZ DIGITAL karena Kakak tinggal terima beres tanpa harus begadang mikirin konten tiap minggu!`);
+    showQuickChips(["Order Kelola Sosmed", "Lihat Paket Desain Konten"]);
+    return;
+  }
+
+  // Detail Spesifik: DESAIN KONTEN
+  if (q.includes('desain') || q.includes('feed') || q.includes('story') || q.includes('150')) {
+    aiSay(`${renderCardPaket('desain')}<br><br>
+      Cocok banget buat ngerapiin tampilan profil biar calon pembeli langsung percaya pas mampir ke akun Kakak!`);
+    showQuickChips(["Order Desain Konten", "Upgrade ke Kelola Sosmed"]);
+    return;
+  }
+
+  // Detail Spesifik: IKLAN / ADS
+  if (q.includes('iklan') || q.includes('ads') || q.includes('meta') || q.includes('fb') || q.includes('ig ads') || q.includes('250')) {
+    aiSay(`${renderCardPaket('iklan')}<br><br>
+      <i>Catatan:</i> Biaya Rp 250.000 adalah jasa setup resmi + riset audiens + 1 materi iklan + panduan budget (di luar saldo top-up iklan ke Meta/TikTok ya Kak).`);
+    showQuickChips(["Order Setup Iklan Resmi", "Tanya Paket Lain"]);
+    return;
+  }
+
+  // Semua Paket / Daftar Harga
+  if (q.includes('semua paket') || q.includes('daftar harga') || q.includes('pricelist') || q.includes('harga') || q.includes('layanan') || q.includes('paket')) {
+    aiSay(`Ini daftar lengkap layanan resmi <b>MZ DIGITAL</b> ya Kak:<br><br>
+      1️⃣ <b>Desain Konten — Rp 150.000</b><br>10 Desain Feed/Story + Caption + Hashtag (Revisi 2x, 2–3 hari).<br><br>
+      2️⃣ <b>Kelola Sosmed ⭐ — Rp 500.000/bln</b><br>12x Posting/bln + Desain + Caption + Jadwal Rapi + Laporan Bulanan.<br><br>
+      3️⃣ <b>Setup Iklan Resmi — Rp 250.000</b><br>Setup Meta/TikTok Ads + Targeting + 1x Materi Iklan + Panduan Budget.<br><br>
+      4️⃣ <b>Website Profesional — Rp 749.000</b><br>Landing Page/Web + Free Hosting 1 Thn + Free Domain .id/.com (Revisi 2x, 3–7 hari).<br><br>
+      Kakak paling tertarik sama yang nomor berapa nih?`);
+    showQuickChips(["Order Desain Konten", "Order Kelola Sosmed", "Order Setup Iklan", "Order Website"]);
+    return;
+  }
+
+  // Pembayaran, Cara Order, Revisi, Estimasi Waktu, Kontak WA
+  if (q.includes('bayar') || q.includes('qris') || q.includes('transfer') || q.includes('cara order') || q.includes('pesan') || q.includes('order')) {
+    aiSay(`Cara order di <b>MZ DIGITAL</b> gampang & rapi banget Kak:<br><br>
+      <b>1.</b> Pilih paket yang dibutuhin (bisa langsung lewat chat ini).<br>
+      <b>2.</b> Ceritain kebutuhan singkat + kirim link akun / nama brand Kakak (pastikan akun tidak di-private).<br>
+      <b>3.</b> Pembayaran via <b>QRIS atau Transfer Bank</b>, order langsung diproses tim!<br><br>
+      Mau langsung MinZ bantu catat orderannya sekarang? Pilih paket di bawah ya 👇`);
+    showQuickChips(["Order Desain Konten", "Order Kelola Sosmed", "Order Setup Iklan", "Order Website"]);
+    return;
+  }
+
+  if (q.includes('revisi') || q.includes('estimasi') || q.includes('berapa lama') || q.includes('pengerjaan')) {
+    aiSay(`Untuk ketentuannya jelas ya Kak:<br><br>
+      • <b>Revisi:</b> Maksimal <b>2x revisi desain</b> (berlaku untuk Desain Konten maupun Website).<br>
+      • <b>Desain Konten:</b> Estimasi selesai <b>2–3 hari</b>.<br>
+      • <b>Website Profesional:</b> Estimasi selesai <b>3–7 hari kerja</b>.<br>
+      • <b>Kelola Sosmed:</b> Berjalan rutin selama 1 bulan (12x posting terjadwal).`);
+    showQuickChips(["🚀 Mulai Order Sekarang", "📋 Cek Semua Paket"]);
+    return;
+  }
+
+  if (q.includes('wa') || q.includes('whatsapp') || q.includes('admin') || q.includes('cs') || q.includes('kontak') || q.includes('hubungi') || q.includes('custom')) {
+    const waDirect = `https://wa.me/${noWA}?text=${encodeURIComponent("Halo CS / Admin MZ DIGITAL, saya mau konsultasi / follow up layanan dari website.")}`;
+    aiSay(`Boleh banget Kak! Kalau mau ngobrol langsung sama CS / Admin MZ DIGITAL, follow up orderan, atau diskusi kebutuhan custom, klik tombol di bawah ini ya:
+      <a class="wa-btn" href="${waDirect}" target="_blank" rel="noopener">📲 Chat Langsung ke WhatsApp CS</a>`);
+    return;
+  }
+
+  // Trigger langsung dari tombol quick chips "Order ..."
+  if (q.includes('order desain')) return pilihPaket('Desain Konten - Rp 150.000');
+  if (q.includes('order kelola')) return pilihPaket('Kelola Sosmed - Rp 500.000 / Bulan');
+  if (q.includes('order setup') || q.includes('order iklan')) return pilihPaket('Setup Iklan Resmi - Rp 250.000');
+  if (q.includes('order website')) return pilihPaket('Website Profesional - Rp 749.000');
+
+  // Fallback Cerdas & Kontekstual
+  const waFallback = `https://wa.me/${noWA}?text=${encodeURIComponent("Halo MZ DIGITAL, saya mau konsultasi tentang: " + rawInput)}`;
+  aiSay(`Menarik banget Kak! Untuk kebutuhan <i>"${rawInput}"</i>, tim <b>MZ DIGITAL</b> bisa bantu bikinin tampilan brand, konten sosmed, iklan, maupun website-nya biar makin kelihatan profesional dan dipercaya calon pembeli ✨<br><br>
+    Mau MinZ rekomendasikan paket yang paling pas, atau mau langsung diskusi detailnya ke WhatsApp CS?
+    <a class="wa-btn" href="${waFallback}" target="_blank" rel="noopener">📲 Konsultasi Detail via WhatsApp</a>`);
+  showQuickChips(["📋 Lihat Daftar Paket", "⚠️ Aturan Garansi & Refill"]);
+}
+
+function sendMsg() {
+  const inp = document.getElementById('inputMsg');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  userSay(txt);
+  inp.value = '';
+
+  setTimeout(() => {
+    generateSmartReply(txt);
+  }, 280);
+}
+</script>
+</body>
+</html>
