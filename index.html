@@ -12,22 +12,32 @@
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230057FF'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EMZ%3C/text%3E%3C/svg%3E">
 
+<link rel="canonical" href="https://mz-digital.vercel.app/">
+<link rel="image_src" href="https://mz-digital.vercel.app/og-banner.jpg?v=2">
+
+<meta itemprop="name" content="MZ DIGITAL — Layanan Kreatif & Website Profesional">
+<meta itemprop="description" content="Desain konten, kelola sosmed, setup iklan resmi, & website profesional (Free Hosting + Domain .id/.com). Order rapi, respon cepat!">
+<meta itemprop="image" content="https://mz-digital.vercel.app/og-banner.jpg?v=2">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MZ DIGITAL">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://mz-digital.vercel.app/">
 <meta property="og:title" content="MZ DIGITAL — Layanan Kreatif & Website Profesional">
 <meta property="og:description" content="Desain konten, kelola sosmed, setup iklan resmi, & website profesional (Free Hosting + Domain .id/.com). Order rapi, respon cepat!">
-<meta property="og:image" content="https://mz-digital.vercel.app/og-banner.jpg">
-<meta property="og:image:secure_url" content="https://mz-digital.vercel.app/og-banner.jpg">
+<meta property="og:image" content="https://mz-digital.vercel.app/og-banner.jpg?v=2">
+<meta property="og:image:url" content="https://mz-digital.vercel.app/og-banner.jpg?v=2">
+<meta property="og:image:secure_url" content="https://mz-digital.vercel.app/og-banner.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MZ DIGITAL — Website Profesional Rp 749.000, Free Hosting 1 Tahun + Domain .id/.com, Desain Konten, Kelola Sosmed & Setup Iklan">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MZ DIGITAL — Layanan Kreatif & Website Profesional">
 <meta name="twitter:description" content="Desain konten, kelola sosmed, setup iklan resmi, & website profesional mulai Rp 150.000.">
-<meta name="twitter:image" content="https://mz-digital.vercel.app/og-banner.jpg">
+<meta name="twitter:image" content="https://mz-digital.vercel.app/og-banner.jpg?v=2">
+<meta name="twitter:image:alt" content="MZ DIGITAL — Website Profesional Rp 749.000, Free Hosting 1 Tahun + Domain .id/.com">
 
 <script type="application/ld+json">
 {
@@ -35,6 +45,7 @@
   "@type": "ProfessionalService",
   "name": "MZ DIGITAL",
   "url": "https://mz-digital.vercel.app/",
+  "image": "https://mz-digital.vercel.app/og-banner.jpg?v=2",
   "description": "Layanan kreatif digital meliputi desain konten sosial media, manajemen akun sosmed, setup iklan resmi Meta/TikTok Ads, dan pembuatan website profesional.",
   "priceRange": "Rp 150.000 - Rp 749.000",
   "areaServed": "ID",
@@ -580,6 +591,16 @@ function tanyaPlatform(namaPlat) {
   }, 250);
 }
 
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[ch]);
+}
+
 function aiSay(htmlText) {
   const b = document.getElementById('chatBody');
   const div = document.createElement('div');
@@ -625,7 +646,7 @@ function pilihPaket(namaPaket) {
   orderMode = true;
   orderStep = 1;
   orderData = { paket: namaPaket, kebutuhan: '', brand: '' };
-  aiSay(`Siap Kak! Pilihan mantap: <b>${namaPaket}</b> ✨<br><br>Boleh ceritain singkat <b>kebutuhan / jenis bisnis</b> Kakak biar tim kita kebayang konsepnya?`);
+  aiSay(`Siap Kak! Pilihan mantap: <b>${escapeHtml(namaPaket)}</b> ✨<br><br>Boleh ceritain singkat <b>kebutuhan / jenis bisnis</b> Kakak biar tim kita kebayang konsepnya?`);
 }
 
 function renderCardPaket(key) {
@@ -669,9 +690,9 @@ function generateSmartReply(rawInput) {
       const waText = `Halo MZ DIGITAL, saya mau order:\n\n• Paket: ${orderData.paket}\n• Kebutuhan: ${orderData.kebutuhan}\n• Brand / Link: ${orderData.brand}`;
       const waUrl = `https://wa.me/${noWA}?text=${encodeURIComponent(waText)}`;
       aiSay(`Beres Kak! Ini ringkasan order Kakak:<br><br>
-        📦 <b>Paket:</b> ${orderData.paket}<br>
-        📝 <b>Kebutuhan:</b> ${orderData.kebutuhan}<br>
-        🏷️ <b>Brand / Link:</b> ${orderData.brand}<br>
+        📦 <b>Paket:</b> ${escapeHtml(orderData.paket)}<br>
+        📝 <b>Kebutuhan:</b> ${escapeHtml(orderData.kebutuhan)}<br>
+        🏷️ <b>Brand / Link:</b> ${escapeHtml(orderData.brand)}<br>
         💳 <b>Pembayaran:</b> QRIS / Transfer Bank<br><br>
         Klik tombol hijau di bawah biar langsung terhubung ke WhatsApp Admin MZ DIGITAL dan langsung diproses:
         <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">📲 Lanjut Proses & Bayar via WhatsApp</a>`);
@@ -839,7 +860,7 @@ function answerGeneralKnowledge(q, rawInput = "") {
 
   // Fallback Cerdas & Kontekstual
   const waFallback = `https://wa.me/${noWA}?text=${encodeURIComponent("Halo MZ DIGITAL, saya mau konsultasi tentang: " + rawInput)}`;
-  aiSay(`Menarik banget Kak! Untuk kebutuhan <i>"${rawInput}"</i>, tim <b>MZ DIGITAL</b> bisa bantu bikinin tampilan brand, konten sosmed, iklan, maupun website-nya biar makin kelihatan profesional dan dipercaya calon pembeli ✨<br><br>
+  aiSay(`Menarik banget Kak! Untuk kebutuhan <i>"${escapeHtml(rawInput)}"</i>, tim <b>MZ DIGITAL</b> bisa bantu bikinin tampilan brand, konten sosmed, iklan, maupun website-nya biar makin kelihatan profesional dan dipercaya calon pembeli ✨<br><br>
     Mau MinZ rekomendasikan paket yang paling pas, atau mau langsung diskusi detailnya ke WhatsApp CS?
     <a class="wa-btn" href="${waFallback}" target="_blank" rel="noopener">📲 Konsultasi Detail via WhatsApp</a>`);
   showQuickChips(["📋 Lihat Daftar Paket", "⚠️ Aturan Garansi & Refill"]);
