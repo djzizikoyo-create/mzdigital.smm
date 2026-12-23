@@ -1,0 +1,282 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'djzizikoyo@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'djzizikoyo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidPackage(pkg) {
+      return pkg is map &&
+        pkg.keys().hasAll(['name', 'badge', 'priceLabel', 'priceNumber', 'unit', 'buttonLabel', 'features', 'suitableFor']) &&
+        pkg.keys().hasOnly(['name', 'badge', 'priceLabel', 'priceNumber', 'unit', 'buttonLabel', 'features', 'suitableFor']) &&
+        pkg.name is string && pkg.name.size() >= 1 && pkg.name.size() <= 80 &&
+        pkg.badge is string && pkg.badge.size() <= 40 &&
+        pkg.priceLabel is string && pkg.priceLabel.size() >= 1 && pkg.priceLabel.size() <= 40 &&
+        pkg.priceNumber is number && pkg.priceNumber >= 0 && pkg.priceNumber <= 1000000000 &&
+        pkg.unit is string && pkg.unit.size() <= 80 &&
+        pkg.buttonLabel is string && pkg.buttonLabel.size() >= 1 && pkg.buttonLabel.size() <= 60 &&
+        pkg.features is list && pkg.features.size() >= 1 && pkg.features.size() <= 12 &&
+        pkg.features[0] is string && pkg.features[0].size() <= 160 &&
+        pkg.suitableFor is string && pkg.suitableFor.size() <= 260;
+    }
+
+    function isValidSiteConfig(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'brandName', 'heroBadge', 'heroTitleLead', 'heroTitleHighlight', 'heroTitleEnd',
+          'heroSubtitle', 'whatsappNumber', 'contactEmail', 'instagramHandle', 'businessAddress',
+          'portfolioUrl', 'portfolioTitle', 'portfolioDesc', 'paymentInfo', 'orderSteps',
+          'websiteTerms', 'refillAlert', 'pkgDesain', 'pkgSosmed', 'pkgIklan', 'pkgWebsite',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'brandName', 'heroBadge', 'heroTitleLead', 'heroTitleHighlight', 'heroTitleEnd',
+          'heroSubtitle', 'whatsappNumber', 'contactEmail', 'instagramHandle', 'businessAddress',
+          'portfolioUrl', 'portfolioTitle', 'portfolioDesc', 'paymentInfo', 'orderSteps',
+          'websiteTerms', 'refillAlert', 'pkgDesain', 'pkgSosmed', 'pkgIklan', 'pkgWebsite',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80 &&
+        data.heroBadge is string && data.heroBadge.size() <= 60 &&
+        data.heroTitleLead is string && data.heroTitleLead.size() <= 120 &&
+        data.heroTitleHighlight is string && data.heroTitleHighlight.size() <= 80 &&
+        data.heroTitleEnd is string && data.heroTitleEnd.size() <= 120 &&
+        data.heroSubtitle is string && data.heroSubtitle.size() <= 320 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 16 && data.whatsappNumber.matches('^[0-9]{8,16}$') &&
+        data.contactEmail is string && data.contactEmail.size() <= 120 &&
+        data.instagramHandle is string && data.instagramHandle.size() <= 80 &&
+        data.businessAddress is string && data.businessAddress.size() <= 200 &&
+        data.portfolioUrl is string && data.portfolioUrl.size() <= 300 && data.portfolioUrl.matches('^https?://.*') &&
+        data.portfolioTitle is string && data.portfolioTitle.size() <= 120 &&
+        data.portfolioDesc is string && data.portfolioDesc.size() <= 320 &&
+        data.paymentInfo is string && data.paymentInfo.size() <= 600 &&
+        data.orderSteps is string && data.orderSteps.size() <= 600 &&
+        data.websiteTerms is string && data.websiteTerms.size() <= 500 &&
+        data.refillAlert is string && data.refillAlert.size() <= 900 &&
+        isValidPackage(data.pkgDesain) &&
+        isValidPackage(data.pkgSosmed) &&
+        isValidPackage(data.pkgIklan) &&
+        isValidPackage(data.pkgWebsite) &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInvoice(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'invoiceNumber', 'clientName', 'clientPhone', 'clientBusiness', 'packageName',
+          'itemDescription', 'monthKey', 'issueDate', 'dueDate', 'quantity', 'unitPrice',
+          'discount', 'total', 'status', 'paymentMethod', 'notes', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'invoiceNumber', 'clientName', 'clientPhone', 'clientBusiness', 'packageName',
+          'itemDescription', 'monthKey', 'issueDate', 'dueDate', 'quantity', 'unitPrice',
+          'discount', 'total', 'status', 'paymentMethod', 'notes', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.invoiceNumber is string && data.invoiceNumber.size() >= 4 && data.invoiceNumber.size() <= 40 && data.invoiceNumber.matches('^[A-Za-z0-9\\-]{4,40}$') &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.clientPhone is string && data.clientPhone.size() <= 30 &&
+        data.clientBusiness is string && data.clientBusiness.size() <= 120 &&
+        data.packageName is string && data.packageName.size() >= 1 && data.packageName.size() <= 120 &&
+        data.itemDescription is string && data.itemDescription.size() <= 500 &&
+        data.monthKey is string && data.monthKey.size() == 7 && data.monthKey.matches('^[0-9]{4}-[0-9]{2}$') &&
+        data.issueDate is string && data.issueDate.size() == 10 && data.issueDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.dueDate is string && (data.dueDate == '' || (data.dueDate.size() == 10 && data.dueDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))) &&
+        data.quantity is number && data.quantity >= 1 && data.quantity <= 999 &&
+        data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 1000000000 &&
+        data.discount is number && data.discount >= 0 && data.discount <= 1000000000 &&
+        data.total is number && data.total >= 0 && data.total <= 1000000000 &&
+        data.status in ['lunas', 'dp', 'pending', 'batal'] &&
+        data.paymentMethod is string && data.paymentMethod.size() <= 80 &&
+        data.notes is string && data.notes.size() <= 600 &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminSecurity(data) {
+      return data is map &&
+        data.keys().hasAll(['pinHash', 'ownerId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['pinHash', 'ownerId', 'createdAt', 'updatedAt']) &&
+        data.pinHash is string && data.pinHash.size() == 64 && data.pinHash.matches('^[a-f0-9]{64}$') &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data is map &&
+        data.keys().hasAll(['email', 'ownerId', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'ownerId', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp;
+    }
+
+    // ---------- Public Landing Page & Contact Config ----------
+    match /site_config/{configId} {
+      // Only the singleton 'main' document is publicly readable for visitors
+      allow get: if isValidId(configId) && configId == 'main';
+      allow list: if isAdmin();
+
+      allow create: if (
+        isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin()
+      );
+
+      allow update: if (
+        isVerifiedUser() &&
+        isValidId(configId) &&
+        configId == 'main' &&
+        isValidSiteConfig(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'heroBadge', 'heroTitleLead', 'heroTitleHighlight', 'heroTitleEnd',
+          'heroSubtitle', 'whatsappNumber', 'contactEmail', 'instagramHandle', 'businessAddress',
+          'portfolioUrl', 'portfolioTitle', 'portfolioDesc', 'paymentInfo', 'orderSteps',
+          'websiteTerms', 'refillAlert', 'pkgDesain', 'pkgSosmed', 'pkgIklan', 'pkgWebsite',
+          'updatedAt'
+        ]) &&
+        isAdmin()
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------- Private Admin Invoices & Monthly Recaps ----------
+    match /invoices/{invoiceId} {
+      allow get: if isValidId(invoiceId) && isAdmin();
+      allow list: if isAdmin() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if (
+        isVerifiedUser() &&
+        isValidId(invoiceId) &&
+        isValidInvoice(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin()
+      );
+
+      allow update: if (
+        isVerifiedUser() &&
+        isValidId(invoiceId) &&
+        isValidInvoice(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            existing().status != 'batal' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'invoiceNumber', 'clientName', 'clientPhone', 'clientBusiness', 'packageName',
+              'itemDescription', 'monthKey', 'issueDate', 'dueDate', 'quantity', 'unitPrice',
+              'discount', 'total', 'status', 'paymentMethod', 'notes', 'updatedAt'
+            ])
+          ) || (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'invoiceNumber', 'clientName', 'clientPhone', 'clientBusiness', 'packageName',
+              'itemDescription', 'monthKey', 'issueDate', 'dueDate', 'quantity', 'unitPrice',
+              'discount', 'total', 'status', 'paymentMethod', 'notes', 'updatedAt'
+            ])
+          )
+        ) &&
+        isAdmin()
+      );
+
+      allow delete: if isValidId(invoiceId) && isAdmin();
+    }
+
+    // ---------- Private Admin PIN Hash ----------
+    match /admin_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'security' && isAdmin();
+      allow list: if false;
+
+      allow create: if (
+        isVerifiedUser() &&
+        isValidId(settingId) &&
+        settingId == 'security' &&
+        isValidAdminSecurity(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin()
+      );
+
+      allow update: if (
+        isVerifiedUser() &&
+        isValidId(settingId) &&
+        settingId == 'security' &&
+        isValidAdminSecurity(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['pinHash', 'updatedAt']) &&
+        isAdmin()
+      );
+
+      allow delete: if false;
+    }
+
+    // ---------- Admin Allowlist ----------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isBootstrapAdmin() || (isVerifiedUser() && adminId == request.auth.uid));
+      allow list: if isBootstrapAdmin();
+
+      allow create: if (
+        isBootstrapAdmin() &&
+        isValidId(adminId) &&
+        isValidAdminRecord(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time
+      );
+
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isBootstrapAdmin();
+    }
+  }
+}

@@ -374,69 +374,597 @@
     box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
   }
   .wa-btn:hover { background: #1ebe5d; }
+
+  /* Footer & Subtle Admin Entry */
+  .site-footer {
+    background: var(--black);
+    color: #d8e0ef;
+    padding: 26px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .footer-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .footer-contacts a, .footer-contacts span {
+    color: #d8e0ef;
+    text-decoration: none;
+  }
+  .footer-contacts a:hover { color: #6ea8ff; }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: #8f9bb0;
+    font-size: 12px;
+  }
+  .admin-trigger-btn {
+    background: rgba(255,255,255,0.08);
+    color: #cfd8ea;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .admin-trigger-btn:hover {
+    background: rgba(0,87,255,0.35);
+    color: #fff;
+    border-color: rgba(110,168,255,0.6);
+  }
+
+  /* Admin Auth Modal */
+  .adm-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,12,20,0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+    padding: 16px;
+  }
+  .adm-backdrop.open { display: flex; }
+  .adm-auth-card {
+    background: #fff;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 20px;
+    padding: 28px 24px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.32);
+    text-align: center;
+    position: relative;
+  }
+  .adm-auth-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #f1f4fa;
+    border: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    color: #444;
+  }
+  .adm-logo-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .adm-pin-input {
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 10px;
+    padding: 12px 14px;
+    border: 2px solid #d7e0f2;
+    border-radius: 12px;
+    outline: none;
+    margin: 14px 0 12px;
+    color: var(--black);
+  }
+  .adm-pin-input:focus { border-color: var(--blue); }
+  .adm-pin-input.shake { animation: admShake 0.3s ease; border-color: #e53935; }
+  @keyframes admShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .adm-msg {
+    font-size: 12.5px;
+    min-height: 18px;
+    margin-bottom: 10px;
+    color: #c62828;
+    font-weight: 600;
+  }
+  .adm-msg.ok { color: #1b5e20; }
+
+  /* Full Admin Panel */
+  .adm-overlay {
+    position: fixed;
+    inset: 0;
+    background: #f4f7ff;
+    z-index: 950;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .adm-overlay.open { display: flex; }
+  .adm-topbar {
+    background: var(--black);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .adm-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .adm-brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .adm-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .adm-user-email {
+    font-size: 12px;
+    color: #9db2d6;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .adm-tabs {
+    background: #fff;
+    border-bottom: 1px solid #e1e8f8;
+    display: flex;
+    gap: 6px;
+    padding: 8px 16px;
+    overflow-x: auto;
+  }
+  .adm-tab {
+    border: 0;
+    background: transparent;
+    color: #4a5568;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .adm-tab:hover { background: #eef3ff; color: var(--blue); }
+  .adm-tab.active { background: var(--blue); color: #fff; }
+  .adm-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px 48px;
+  }
+  .adm-container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .adm-pane { display: none; }
+  .adm-pane.active { display: block; }
+  .adm-card {
+    background: #fff;
+    border: 1px solid #e5ebf7;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 18px rgba(17,17,17,0.04);
+  }
+  .adm-card h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .adm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .adm-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .adm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .adm-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #374151;
+  }
+  .adm-field input,
+  .adm-field select,
+  .adm-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d7e0f2;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--black);
+    background: #fff;
+    outline: none;
+  }
+  .adm-field input:focus,
+  .adm-field select:focus,
+  .adm-field textarea:focus {
+    border-color: var(--blue);
+  }
+  .adm-field textarea { min-height: 78px; resize: vertical; }
+  .adm-btn {
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .adm-btn:hover { opacity: 0.92; }
+  .adm-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .adm-btn-dark { background: var(--black); color: #fff; }
+  .adm-btn-light { background: #edf2ff; color: var(--blue-dark); }
+  .adm-btn-green { background: #16a34a; color: #fff; }
+  .adm-btn-red { background: #fee2e2; color: #b91c1c; }
+  .adm-btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .adm-actions-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* KPI Cards & Recap Bars */
+  .adm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .adm-kpi {
+    background: #fff;
+    border: 1px solid #e5ebf7;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .adm-kpi-label { font-size: 12px; color: #64748b; font-weight: 600; }
+  .adm-kpi-value { font-size: 22px; font-weight: 800; color: var(--black); margin-top: 6px; }
+  .adm-kpi.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .adm-kpi.primary .adm-kpi-label { color: #dbeafe; }
+  .adm-kpi.primary .adm-kpi-value { color: #fff; }
+  .adm-kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 4px; }
+  .adm-kpi.primary .adm-kpi-sub { color: #dbeafe; }
+
+  .adm-bar-row {
+    margin-bottom: 10px;
+  }
+  .adm-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .adm-bar-track {
+    width: 100%;
+    height: 10px;
+    background: #eef2fa;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .adm-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 99px;
+  }
+
+  /* Tables */
+  .adm-table-wrap { overflow-x: auto; }
+  .adm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+  }
+  .adm-table th, .adm-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #edf1f8;
+    vertical-align: middle;
+  }
+  .adm-table th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.4px;
+  }
+  .adm-status {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .adm-status.lunas { background: #dcfce7; color: #166534; }
+  .adm-status.dp { background: #dbeafe; color: #1d4ed8; }
+  .adm-status.pending { background: #fef3c7; color: #92400e; }
+  .adm-status.batal { background: #fee2e2; color: #991b1b; }
+
+  .adm-total-preview {
+    background: #eef4ff;
+    border: 1.5px solid #c7dbff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 14px;
+    font-weight: 800;
+    color: var(--blue-dark);
+    font-size: 15px;
+  }
+
+  /* Package Edit Accordion Cards */
+  .adm-pkg-box {
+    border: 1px solid #e1e8f8;
+    border-radius: 12px;
+    padding: 14px;
+    background: #fafcff;
+  }
+  .adm-pkg-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--blue-dark); }
+
+  /* Toast */
+  .adm-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 1200;
+    display: none;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+  }
+  .adm-toast.show { display: block; }
+  .adm-toast.err { background: #b91c1c; }
+
+  /* Printable Invoice Preview Overlay */
+  .inv-print-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,12,20,0.75);
+    z-index: 1100;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px 12px;
+  }
+  .inv-print-backdrop.open { display: flex; }
+  .inv-sheet-wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .inv-sheet-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .inv-sheet {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    color: #111;
+    box-shadow: 0 20px 56px rgba(0,0,0,0.3);
+  }
+  .inv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 2px solid #0057FF;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .inv-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .inv-brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #0057FF;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 13.5px;
+  }
+  .inv-table th {
+    background: #f4f7ff;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #d7e0f2;
+  }
+  .inv-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eef2f8;
+    vertical-align: top;
+  }
+  .inv-totals {
+    max-width: 280px;
+    margin-left: auto;
+    font-size: 13.5px;
+  }
+  .inv-totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+  .inv-totals-row.grand {
+    border-top: 2px solid #111;
+    margin-top: 6px;
+    padding-top: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0057FF;
+  }
+  .inv-paybox {
+    background: #f4f7ff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 20px;
+    font-size: 12.5px;
+    white-space: pre-line;
+  }
+
+  @media print {
+    body > *:not(#invPrintBackdrop) { display: none !important; }
+    #invPrintBackdrop {
+      position: static !important;
+      display: block !important;
+      background: #fff !important;
+      padding: 0 !important;
+    }
+    .inv-sheet-toolbar { display: none !important; }
+    .inv-sheet { box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+  }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <span>MZ DIGITAL</span>
-  <h1>Bikin Akunmu Kelihatan <b>Lebih Dipercaya</b><br>Tanpa Harus Begadang Ngonten</h1>
-  <p>Desain konten, kelola sosmed, setup iklan resmi, & website profesional. Order rapi, respon cepet, hasil awet.</p>
+  <span id="heroBadge">MZ DIGITAL</span>
+  <h1 id="heroTitle"><span id="heroTitleLead" style="background:none;padding:0;border-radius:0;font-size:inherit;font-weight:inherit;letter-spacing:0">Bikin Akunmu Kelihatan</span> <b id="heroTitleHighlight">Lebih Dipercaya</b><br><span id="heroTitleEnd" style="background:none;padding:0;border-radius:0;font-size:inherit;font-weight:inherit;letter-spacing:0">Tanpa Harus Begadang Ngonten</span></h1>
+  <p id="heroSubtitle">Desain konten, kelola sosmed, setup iklan resmi, & website profesional. Order rapi, respon cepet, hasil awet.</p>
   <div class="hero-btns">
     <button class="btn" onclick="openChat()">💬 Tanya AI Asisten</button>
-    <a class="btn2" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">🎨 Lihat Portofolio</a>
+    <a class="btn2" id="heroPortfolioLink" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">🎨 Lihat Portofolio</a>
   </div>
 </div>
 
 <div class="paket">
-  <div class="card">
-    <h3>Desain Konten</h3>
-    <div class="price">Rp 150.000</div>
-    <ul>
+  <div class="card" id="cardDesain">
+    <div id="pkgDesainBadgeWrap" style="display:none"><span class="badge-best" id="pkgDesainBadge"></span></div>
+    <h3 id="pkgDesainName">Desain Konten</h3>
+    <div class="price"><span id="pkgDesainPrice">Rp 150.000</span><small id="pkgDesainUnit" style="display:none"></small></div>
+    <ul id="pkgDesainList">
       <li>10 Desain Feed / Story</li>
       <li>Caption + Hashtag</li>
       <li>Revisi 2x</li>
       <li>Estimasi 2-3 Hari</li>
     </ul>
-    <button onclick="pilihPaket('Desain Konten - Rp 150.000')">Pilih Desain Konten</button>
+    <button id="pkgDesainBtn" onclick="selectPackageByKey('desain')">Pilih Desain Konten</button>
   </div>
 
-  <div class="card best">
-    <div><span class="badge-best">⭐ PALING LARIS</span></div>
-    <h3>Kelola Sosmed</h3>
-    <div class="price">Rp 500.000 <small>/ Bulan</small></div>
-    <ul>
+  <div class="card best" id="cardSosmed">
+    <div id="pkgSosmedBadgeWrap"><span class="badge-best" id="pkgSosmedBadge">⭐ PALING LARIS</span></div>
+    <h3 id="pkgSosmedName">Kelola Sosmed</h3>
+    <div class="price"><span id="pkgSosmedPrice">Rp 500.000</span> <small id="pkgSosmedUnit">/ Bulan</small></div>
+    <ul id="pkgSosmedList">
       <li>Posting 12x / Bulan</li>
       <li>Desain + Caption</li>
       <li>Jadwal Posting Rapi</li>
       <li>Laporan Bulanan</li>
     </ul>
-    <button onclick="pilihPaket('Kelola Sosmed - Rp 500.000 / Bulan')">Pilih Kelola Sosmed</button>
+    <button id="pkgSosmedBtn" onclick="selectPackageByKey('sosmed')">Pilih Kelola Sosmed</button>
   </div>
 
-  <div class="card">
-    <h3>Setup Iklan Resmi</h3>
-    <div class="price">Rp 250.000</div>
-    <ul>
+  <div class="card" id="cardIklan">
+    <div id="pkgIklanBadgeWrap" style="display:none"><span class="badge-best" id="pkgIklanBadge"></span></div>
+    <h3 id="pkgIklanName">Setup Iklan Resmi</h3>
+    <div class="price"><span id="pkgIklanPrice">Rp 250.000</span><small id="pkgIklanUnit" style="display:none"></small></div>
+    <ul id="pkgIklanList">
       <li>Setup Meta / TikTok Ads</li>
       <li>Targeting Audiens</li>
       <li>1x Materi Iklan</li>
       <li>Panduan Budget</li>
     </ul>
-    <button onclick="pilihPaket('Setup Iklan Resmi - Rp 250.000')">Pilih Setup Iklan</button>
+    <button id="pkgIklanBtn" onclick="selectPackageByKey('iklan')">Pilih Setup Iklan</button>
   </div>
 
-  <div class="card" style="border: 2px solid #111">
-    <h3>🌐 Website Profesional</h3>
-    <div class="price">Rp 749.000 <small>Free Hosting 1 Thn + Domain .id / .com</small></div>
-    <ul>
+  <div class="card" id="cardWebsite" style="border: 2px solid #111">
+    <div id="pkgWebsiteBadgeWrap" style="display:none"><span class="badge-best" id="pkgWebsiteBadge"></span></div>
+    <h3 id="pkgWebsiteName">🌐 Website Profesional</h3>
+    <div class="price"><span id="pkgWebsitePrice">Rp 749.000</span> <small id="pkgWebsiteUnit">Free Hosting 1 Thn + Domain .id / .com</small></div>
+    <ul id="pkgWebsiteList">
       <li>Website / Landing Page Profesional</li>
       <li>Free Hosting 1 Tahun</li>
       <li>Free Domain .id / .com</li>
       <li>Desain Sesuai Brand Kamu</li>
       <li>Estimasi 3-7 Hari Kerja</li>
     </ul>
-    <button onclick="pilihPaket('Website Profesional - Rp 749.000')">Pilih Website Profesional</button>
+    <button id="pkgWebsiteBtn" onclick="selectPackageByKey('website')">Pilih Website Profesional</button>
   </div>
 </div>
 
@@ -458,21 +986,21 @@
 </div>
 
 <div class="portofolio" id="karya">
-  <h2>🎨 Karya MZ DIGITAL</h2>
-  <p>Lihat contoh karya desain, konten, dan website yang udah kita kerjain. Semua ada di portofolio resmi MZ DIGITAL.</p>
-  <a class="btn" style="display:inline-block" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">Buka Portofolio Lengkap →</a>
+  <h2 id="portfolioTitle">🎨 Karya MZ DIGITAL</h2>
+  <p id="portfolioDesc">Lihat contoh karya desain, konten, dan website yang udah kita kerjain. Semua ada di portofolio resmi MZ DIGITAL.</p>
+  <a class="btn" id="portfolioLink" style="display:inline-block" href="https://mz-present-portofolio-layanan-kreat.vercel.app/" target="_blank" rel="noopener noreferrer">Buka Portofolio Lengkap →</a>
 </div>
 
 <div class="info">
   <h2>Cara Order & Ketentuan Layanan</h2>
   <div class="info-box">
-    <p><b>1.</b> Pilih paket di atas atau konsultasi lewat AI asisten.<br>
+    <p id="orderStepsBox"><b>1.</b> Pilih paket di atas atau konsultasi lewat AI asisten.<br>
     <b>2.</b> Ceritakan kebutuhan & kirim link akun / nama brand kamu.<br>
     <b>3.</b> Pembayaran via QRIS / Transfer Bank, order langsung diproses.</p>
     <hr style="border:0;border-top:1px solid #eee;margin:14px 0">
-    <p style="margin:0;color:#555"><b>Ketentuan Website:</b> Domain .id / .com menyesuaikan ketersediaan nama. Gratis biaya hosting tahun pertama. Termasuk revisi desain maksimal 2x.</p>
+    <p style="margin:0;color:#555" id="websiteTermsBox"><b>Ketentuan Website:</b> Domain .id / .com menyesuaikan ketersediaan nama. Gratis biaya hosting tahun pertama. Termasuk revisi desain maksimal 2x.</p>
     
-    <div class="refill-alert">
+    <div class="refill-alert" id="refillAlertBox">
       <b class="danger">⚠️ PENTING — Ketentuan Garansi & Refill Layanan Sosmed:</b><br>
       • <b>Follow Up & Request Refill:</b> Jika tidak ada follow up dari member kepada CS setelah laporan, request refill dianggap sudah masuk. Kami hanya menerima request refill, bukan memantau jumlah refill terpenuhi secara berkala.<br>
       • <b>Dilarang Double Order:</b> Selama proses refill belum selesai, dilarang order ulang ke link yang sama atau <b>garansi hangus / tidak dapat di-refill</b>.<br>
@@ -481,6 +1009,19 @@
     </div>
   </div>
 </div>
+
+<footer class="site-footer">
+  <div class="footer-contacts" id="footerContacts">
+    <a id="footerWaLink" href="https://wa.me/6288742748277" target="_blank" rel="noopener noreferrer">📲 WhatsApp: +62 887-4274-8277</a>
+    <a id="footerEmailLink" href="mailto:djzizikoyo@gmail.com" style="display:none"></a>
+    <a id="footerIgLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+    <span id="footerAddress" style="display:none"></span>
+  </div>
+  <div class="footer-bottom">
+    <span id="footerCopy">© MZ DIGITAL • mzdigital.my.id</span>
+    <button class="admin-trigger-btn" type="button" id="openAdminBtn">⚙️ Admin</button>
+  </div>
+</footer>
 
 <button id="chatBtn" onclick="toggleChat()">💬 Tanya MinZ AI</button>
 
@@ -500,8 +1041,8 @@
 // ============================================================
 // KNOWLEDGE BASE RESMI MZ DIGITAL (REFERENSI DATA UTAMA)
 // ============================================================
-const noWA = "6288742748277";
-const linkPortofolio = "https://mz-present-portofolio-layanan-kreat.vercel.app/";
+let noWA = "6288742748277";
+let linkPortofolio = "https://mz-present-portofolio-layanan-kreat.vercel.app/";
 
 const MZ_DATA = {
   brand: "MZ DIGITAL",
@@ -651,8 +1192,8 @@ function pilihPaket(namaPaket) {
 
 function renderCardPaket(key) {
   const p = MZ_DATA.paket[key];
-  const listHTML = p.detail.map(item => `• ${item}`).join('<br>');
-  return `<b>${p.nama} — ${p.harga}</b><br>${listHTML}<br><i>💡 ${p.cocokUntuk}</i>`;
+  const listHTML = p.detail.map(item => `• ${escapeHtml(item)}`).join('<br>');
+  return `<b>${escapeHtml(p.nama)} — ${escapeHtml(p.harga)}</b><br>${listHTML}<br><i>💡 ${escapeHtml(p.cocokUntuk)}</i>`;
 }
 
 // ============================================================
@@ -866,6 +1407,202 @@ function answerGeneralKnowledge(q, rawInput = "") {
   showQuickChips(["📋 Lihat Daftar Paket", "⚠️ Aturan Garansi & Refill"]);
 }
 
+function selectPackageByKey(key) {
+  const p = MZ_DATA.paket[key];
+  if (!p) return;
+  pilihPaket(`${p.nama} - ${p.harga}`);
+}
+
+window.__MZ_DEFAULT_CONFIG__ = {
+  brandName: "MZ DIGITAL",
+  heroBadge: "MZ DIGITAL",
+  heroTitleLead: "Bikin Akunmu Kelihatan",
+  heroTitleHighlight: "Lebih Dipercaya",
+  heroTitleEnd: "Tanpa Harus Begadang Ngonten",
+  heroSubtitle: "Desain konten, kelola sosmed, setup iklan resmi, & website profesional. Order rapi, respon cepet, hasil awet.",
+  whatsappNumber: "6288742748277",
+  contactEmail: "",
+  instagramHandle: "",
+  businessAddress: "",
+  portfolioUrl: "https://mz-present-portofolio-layanan-kreat.vercel.app/",
+  portfolioTitle: "🎨 Karya MZ DIGITAL",
+  portfolioDesc: "Lihat contoh karya desain, konten, dan website yang udah kita kerjain. Semua ada di portofolio resmi MZ DIGITAL.",
+  paymentInfo: "QRIS / Transfer Bank (konfirmasi pembayaran ke WhatsApp Admin setelah transfer)",
+  orderSteps: "1. Pilih paket di atas atau konsultasi lewat AI asisten.\n2. Ceritakan kebutuhan & kirim link akun / nama brand kamu.\n3. Pembayaran via QRIS / Transfer Bank, order langsung diproses.",
+  websiteTerms: "Domain .id / .com menyesuaikan ketersediaan nama. Gratis biaya hosting tahun pertama. Termasuk revisi desain maksimal 2x.",
+  refillAlert: "• Follow Up & Request Refill: Jika tidak ada follow up dari member kepada CS setelah laporan, request refill dianggap sudah masuk. Kami hanya menerima request refill, bukan memantau jumlah refill terpenuhi secara berkala.\n• Dilarang Double Order: Selama proses refill belum selesai, dilarang order ulang ke link yang sama atau garansi hangus / tidak dapat di-refill.\n• Syarat Akun: Akun di-private = tidak bisa refill. Akun diubah username-nya = tidak bisa refill.\n• Masa Garansi: Request refill tidak berlaku jika masa garansi sudah habis (expired).",
+  pkgDesain: {
+    name: "Desain Konten",
+    badge: "",
+    priceLabel: "Rp 150.000",
+    priceNumber: 150000,
+    unit: "",
+    buttonLabel: "Pilih Desain Konten",
+    features: ["10 Desain Feed / Story", "Caption + Hashtag", "Revisi 2x", "Estimasi 2-3 Hari"],
+    suitableFor: "Yang butuh stok konten rapi siap posting dalam waktu cepat tanpa pusing mikirin desain & copywriting."
+  },
+  pkgSosmed: {
+    name: "Kelola Sosmed",
+    badge: "⭐ PALING LARIS",
+    priceLabel: "Rp 500.000",
+    priceNumber: 500000,
+    unit: "/ Bulan",
+    buttonLabel: "Pilih Kelola Sosmed",
+    features: ["Posting 12x / Bulan", "Desain + Caption", "Jadwal Posting Rapi", "Laporan Bulanan"],
+    suitableFor: "Pebisnis atau kreator sibuk yang nggak mau begadang ngonten dan pengen akunnya aktif terurus tiap minggu."
+  },
+  pkgIklan: {
+    name: "Setup Iklan Resmi",
+    badge: "",
+    priceLabel: "Rp 250.000",
+    priceNumber: 250000,
+    unit: "",
+    buttonLabel: "Pilih Setup Iklan",
+    features: ["Setup Meta / TikTok Ads", "Targeting Audiens", "1x Materi Iklan", "Panduan Budget"],
+    suitableFor: "Yang mau iklannya jalan resmi, tepat sasaran, dan lebih aman dari salah setting."
+  },
+  pkgWebsite: {
+    name: "Website Profesional",
+    badge: "",
+    priceLabel: "Rp 749.000",
+    priceNumber: 749000,
+    unit: "Free Hosting 1 Thn + Domain .id / .com",
+    buttonLabel: "Pilih Website Profesional",
+    features: ["Website / Landing Page Profesional", "Free Hosting 1 Tahun", "Free Domain .id / .com", "Desain Sesuai Brand Kamu", "Estimasi 3-7 Hari Kerja"],
+    suitableFor: "Bisnis, UMKM, atau personal brand yang pengen tampil jauh lebih kredibel dan gampang closing lewat link profesional."
+  }
+};
+
+function safeHttpUrl(url, fallback) {
+  const s = String(url || '').trim();
+  return /^https?:\/\//i.test(s) ? s : fallback;
+}
+
+window.__MZ_APPLY_CONFIG__ = function (cfg) {
+  if (!cfg || typeof cfg !== 'object') return;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el && typeof val === 'string') el.textContent = val; };
+  const brand = cfg.brandName || "MZ DIGITAL";
+  MZ_DATA.brand = brand;
+  if (cfg.paymentInfo) MZ_DATA.pembayaran = cfg.paymentInfo;
+  if (/^[0-9]{8,16}$/.test(String(cfg.whatsappNumber || ''))) {
+    noWA = String(cfg.whatsappNumber);
+  }
+  const safePortfolio = safeHttpUrl(cfg.portfolioUrl, linkPortofolio);
+  linkPortofolio = safePortfolio;
+
+  setText('heroBadge', cfg.heroBadge || brand);
+  setText('heroTitleLead', cfg.heroTitleLead || '');
+  setText('heroTitleHighlight', cfg.heroTitleHighlight || '');
+  setText('heroTitleEnd', cfg.heroTitleEnd || '');
+  setText('heroSubtitle', cfg.heroSubtitle || '');
+
+  const hp = document.getElementById('heroPortfolioLink');
+  if (hp) hp.setAttribute('href', safePortfolio);
+  const pl = document.getElementById('portfolioLink');
+  if (pl) pl.setAttribute('href', safePortfolio);
+  setText('portfolioTitle', cfg.portfolioTitle || '');
+  setText('portfolioDesc', cfg.portfolioDesc || '');
+
+  const applyPkg = (cap, key, p) => {
+    if (!p || typeof p !== 'object') return;
+    setText(`pkg${cap}Name`, p.name);
+    const bWrap = document.getElementById(`pkg${cap}BadgeWrap`);
+    const bEl = document.getElementById(`pkg${cap}Badge`);
+    if (bWrap && bEl) {
+      if (p.badge && p.badge.trim()) {
+        bEl.textContent = p.badge.trim();
+        bWrap.style.display = 'block';
+      } else {
+        bWrap.style.display = 'none';
+      }
+    }
+    setText(`pkg${cap}Price`, p.priceLabel);
+    const uEl = document.getElementById(`pkg${cap}Unit`);
+    if (uEl) {
+      if (p.unit && p.unit.trim()) {
+        uEl.textContent = p.unit.trim();
+        uEl.style.display = 'block';
+      } else {
+        uEl.textContent = '';
+        uEl.style.display = 'none';
+      }
+    }
+    setText(`pkg${cap}Btn`, p.buttonLabel);
+    const ul = document.getElementById(`pkg${cap}List`);
+    if (ul && Array.isArray(p.features)) {
+      ul.innerHTML = '';
+      p.features.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = String(item);
+        ul.appendChild(li);
+      });
+    }
+    MZ_DATA.paket[key] = {
+      nama: p.badge ? `${p.name} (${p.badge})` : p.name,
+      harga: p.unit ? `${p.priceLabel} ${p.unit}` : p.priceLabel,
+      detail: Array.isArray(p.features) ? p.features.map(String) : [],
+      cocokUntuk: p.suitableFor || ''
+    };
+  };
+
+  applyPkg('Desain', 'desain', cfg.pkgDesain);
+  applyPkg('Sosmed', 'sosmed', cfg.pkgSosmed);
+  applyPkg('Iklan', 'iklan', cfg.pkgIklan);
+  applyPkg('Website', 'website', cfg.pkgWebsite);
+
+  const stepsBox = document.getElementById('orderStepsBox');
+  if (stepsBox && typeof cfg.orderSteps === 'string') {
+    stepsBox.innerHTML = escapeHtml(cfg.orderSteps).replace(/\n/g, '<br>');
+  }
+  const webBox = document.getElementById('websiteTermsBox');
+  if (webBox && typeof cfg.websiteTerms === 'string') {
+    webBox.innerHTML = `<b>Ketentuan Website:</b> ${escapeHtml(cfg.websiteTerms)}`;
+  }
+  const refillBox = document.getElementById('refillAlertBox');
+  if (refillBox && typeof cfg.refillAlert === 'string') {
+    refillBox.innerHTML = `<b class="danger">⚠️ PENTING — Ketentuan Garansi &amp; Refill Layanan Sosmed:</b><br>${escapeHtml(cfg.refillAlert).replace(/\n/g, '<br>')}`;
+  }
+
+  const fWa = document.getElementById('footerWaLink');
+  if (fWa) {
+    fWa.setAttribute('href', `https://wa.me/${noWA}`);
+    fWa.textContent = `📲 WhatsApp: +${noWA}`;
+  }
+  const fEmail = document.getElementById('footerEmailLink');
+  if (fEmail) {
+    const em = String(cfg.contactEmail || '').trim();
+    if (em) {
+      fEmail.setAttribute('href', `mailto:${em}`);
+      fEmail.textContent = `✉️ ${em}`;
+      fEmail.style.display = 'inline';
+    } else {
+      fEmail.style.display = 'none';
+    }
+  }
+  const fIg = document.getElementById('footerIgLink');
+  if (fIg) {
+    const ig = String(cfg.instagramHandle || '').trim().replace(/^@/, '');
+    if (ig && /^[a-zA-Z0-9._]{1,60}$/.test(ig)) {
+      fIg.setAttribute('href', `https://instagram.com/${ig}`);
+      fIg.textContent = `📸 @${ig}`;
+      fIg.style.display = 'inline';
+    } else {
+      fIg.style.display = 'none';
+    }
+  }
+  const fAddr = document.getElementById('footerAddress');
+  if (fAddr) {
+    const addr = String(cfg.businessAddress || '').trim();
+    if (addr) {
+      fAddr.textContent = `📍 ${addr}`;
+      fAddr.style.display = 'inline';
+    } else {
+      fAddr.style.display = 'none';
+    }
+  }
+  setText('footerCopy', `© ${brand} • mzdigital.my.id`);
+};
+
 function sendMsg() {
   const inp = document.getElementById('inputMsg');
   const txt = inp.value.trim();
@@ -878,5 +1615,6 @@ function sendMsg() {
   }, 280);
 }
 </script>
+<script type="module" src="/admin.js"></script>
 </body>
 </html>

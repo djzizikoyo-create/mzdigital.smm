@@ -44,6 +44,18 @@ function sendIndexHtml(req, res) {
   res.send(html);
 }
 
+app.get('/admin.js', (_req, res) => {
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'admin.js'));
+});
+
+app.get('/firebase-applet-config.json', (_req, res) => {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+});
+
 app.get('/og-mz-digital.jpg', (_req, res) => {
   res.setHeader('Content-Type', 'image/jpeg');
   res.setHeader('Cache-Control', 'public, max-age=86400');

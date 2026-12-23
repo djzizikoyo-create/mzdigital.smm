@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "PackageItem": {
+      "title": "PackageItem",
+      "description": "Configuration for a single MZ DIGITAL service package card.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "priceLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "priceNumber": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 80 },
+        "buttonLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "features": { "type": "array" },
+        "suitableFor": { "type": "string", "maxLength": 260 }
+      },
+      "required": ["name", "badge", "priceLabel", "priceNumber", "unit", "buttonLabel", "features", "suitableFor"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public landing page content, service packages, and business contact configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroBadge": { "type": "string", "maxLength": 60 },
+        "heroTitleLead": { "type": "string", "maxLength": 120 },
+        "heroTitleHighlight": { "type": "string", "maxLength": 80 },
+        "heroTitleEnd": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 320 },
+        "whatsappNumber": { "type": "string", "pattern": "^[0-9]{8,16}$", "maxLength": 16 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "businessAddress": { "type": "string", "maxLength": 200 },
+        "portfolioUrl": { "type": "string", "pattern": "^https?://", "maxLength": 300 },
+        "portfolioTitle": { "type": "string", "maxLength": 120 },
+        "portfolioDesc": { "type": "string", "maxLength": 320 },
+        "paymentInfo": { "type": "string", "maxLength": 600 },
+        "orderSteps": { "type": "string", "maxLength": 600 },
+        "websiteTerms": { "type": "string", "maxLength": 500 },
+        "refillAlert": { "type": "string", "maxLength": 900 },
+        "pkgDesain": { "$ref": "#/entities/PackageItem" },
+        "pkgSosmed": { "$ref": "#/entities/PackageItem" },
+        "pkgIklan": { "$ref": "#/entities/PackageItem" },
+        "pkgWebsite": { "$ref": "#/entities/PackageItem" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "heroBadge",
+        "heroTitleLead",
+        "heroTitleHighlight",
+        "heroTitleEnd",
+        "heroSubtitle",
+        "whatsappNumber",
+        "contactEmail",
+        "instagramHandle",
+        "businessAddress",
+        "portfolioUrl",
+        "portfolioTitle",
+        "portfolioDesc",
+        "paymentInfo",
+        "orderSteps",
+        "websiteTerms",
+        "refillAlert",
+        "pkgDesain",
+        "pkgSosmed",
+        "pkgIklan",
+        "pkgWebsite",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer invoice record used for billing and monthly revenue recaps.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "pattern": "^[A-Za-z0-9\\-]{4,40}$", "maxLength": 40 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientPhone": { "type": "string", "maxLength": 30 },
+        "clientBusiness": { "type": "string", "maxLength": 120 },
+        "packageName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "itemDescription": { "type": "string", "maxLength": 500 },
+        "monthKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$", "maxLength": 7 },
+        "issueDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "dueDate": { "type": "string", "maxLength": 10 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["lunas", "dp", "pending", "batal"] },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "invoiceNumber",
+        "clientName",
+        "clientPhone",
+        "clientBusiness",
+        "packageName",
+        "itemDescription",
+        "monthKey",
+        "issueDate",
+        "dueDate",
+        "quantity",
+        "unitPrice",
+        "discount",
+        "total",
+        "status",
+        "paymentMethod",
+        "notes",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Stores salted SHA-256 hash of the admin panel access PIN.",
+      "type": "object",
+      "properties": {
+        "pinHash": { "type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pinHash", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Singleton landing page and contact settings (document id: main)."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Private admin invoices and monthly revenue recap records."
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSecurity" },
+      "description": "Private admin access PIN hash (document id: security)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Optional additional admin UID records."
+    }
+  }
+}

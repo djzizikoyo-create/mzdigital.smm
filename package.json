@@ -7,9 +7,13 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node --check server.js && node build.js",
-    "lint": "node --check server.js && node --check build.js"
+    "lint": "node --check server.js && node --check build.js && node --check admin.js"
   },
   "dependencies": {
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.17.0"
   }
 }
