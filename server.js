@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DEFAULT_ORIGIN = 'https://mz-digital.vercel.app';
+const DEFAULT_ORIGIN = 'https://mzdigital.my.id';
 const indexHtmlTemplate = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf-8');
 
 const app = express();
@@ -43,6 +43,12 @@ function sendIndexHtml(req, res) {
   res.setHeader('Cache-Control', 'no-cache');
   res.send(html);
 }
+
+app.get('/og-mz-digital.jpg', (_req, res) => {
+  res.setHeader('Content-Type', 'image/jpeg');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.sendFile(path.join(__dirname, 'og-mz-digital.jpg'));
+});
 
 app.get('/og-banner.jpg', (_req, res) => {
   res.setHeader('Content-Type', 'image/jpeg');

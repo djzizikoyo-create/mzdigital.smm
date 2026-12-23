@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const distDir = path.join(__dirname, 'dist');
-const staticFiles = ['index.html', 'og-banner.jpg'];
+const staticFiles = ['index.html', 'og-mz-digital.jpg', 'og-banner.jpg'];
 
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
