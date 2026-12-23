@@ -13,13 +13,6 @@
       ]
     },
     {
-      "source": "/firebase-applet-config.json",
-      "headers": [
-        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-        { "key": "Cache-Control", "value": "no-cache" }
-      ]
-    },
-    {
       "source": "/og-mz-digital.jpg",
       "headers": [
         { "key": "Content-Type", "value": "image/jpeg" },

@@ -1,58 +1,26 @@
-import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
-import {
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  getDocFromServer,
-  getDocs,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  collection,
-  query,
-  where,
-  limit,
-  serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
-
-const ADMIN_EMAIL = 'djzizikoyo@gmail.com';
+// MZ DIGITAL Admin Control Panel — Secret Trigger + Hashed Access Code (No Google Login)
 const PIN_SALT = 'mzdigital-admin-v1:';
 const DEFAULT_PIN_HASH = 'a09339025ee9d019b1463257a2c2a954a5941adc9188bbb1d48a7e823ef4b37f';
 
-const OperationType = {
-  CREATE: 'create',
-  UPDATE: 'update',
-  DELETE: 'delete',
-  LIST: 'list',
-  GET: 'get',
-  WRITE: 'write'
+const STORAGE_KEYS = {
+  config: 'mzdigital_site_config_v1',
+  invoices: 'mzdigital_invoices_v1',
+  pinHash: 'mzdigital_admin_pin_hash_v1'
 };
 
-let app = null;
-let auth = null;
-let db = null;
-let googleProvider = null;
+let panelUnlocked = false;
+let secretTapCount = 0;
+let secretTapTimer = null;
 
-let currentUser = null;
-let authReady = false;
-let pinVerified = false;
-let storedPinHash = DEFAULT_PIN_HASH;
+let siteConfig = loadSavedConfig();
+let invoices = loadSavedInvoices();
+let storedPinHash = loadSavedPinHash();
 
-let siteConfig = structuredClone(window.__MZ_DEFAULT_CONFIG__ || {});
-let siteConfigExists = false;
-let invoices = [];
 let editingInvoiceId = null;
 let pendingDeleteId = null;
 let activePrintInvoice = null;
 
-// ---------------- Security & Formatting Helpers ----------------
+// ---------------- Storage & Security Helpers ----------------
 function esc(text) {
   return String(text ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
@@ -105,29 +73,80 @@ async function sha256Hex(input) {
     .join('');
 }
 
-function handleFirestoreError(error, operationType, path) {
-  const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth?.currentUser?.uid || null,
-      email: auth?.currentUser?.email || null,
-      emailVerified: auth?.currentUser?.emailVerified ?? null,
-      isAnonymous: auth?.currentUser?.isAnonymous ?? null,
-      tenantId: auth?.currentUser?.tenantId || null,
-      providerInfo: (auth?.currentUser?.providerData || []).map(p => ({
-        providerId: p.providerId,
-        email: p.email
-      }))
-    },
-    operationType,
-    path
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+function mergeConfig(base, remote) {
+  const out = structuredClone(base);
+  if (!remote || typeof remote !== 'object') return out;
+  const strKeys = [
+    'brandName', 'heroBadge', 'heroTitleLead', 'heroTitleHighlight', 'heroTitleEnd',
+    'heroSubtitle', 'whatsappNumber', 'contactEmail', 'instagramHandle', 'businessAddress',
+    'portfolioUrl', 'portfolioTitle', 'portfolioDesc', 'paymentInfo', 'orderSteps',
+    'websiteTerms', 'refillAlert'
+  ];
+  for (const k of strKeys) {
+    if (typeof remote[k] === 'string') out[k] = remote[k];
+  }
+  for (const pk of ['pkgDesain', 'pkgSosmed', 'pkgIklan', 'pkgWebsite']) {
+    if (remote[pk] && typeof remote[pk] === 'object') {
+      out[pk] = {
+        ...out[pk],
+        ...remote[pk],
+        features: Array.isArray(remote[pk].features)
+          ? remote[pk].features.map(String).slice(0, 12)
+          : out[pk].features
+      };
+    }
+  }
+  return out;
 }
 
-function isAdminUser(user) {
-  return Boolean(user && user.emailVerified && user.email === ADMIN_EMAIL);
+function loadSavedConfig() {
+  const base = structuredClone(window.__MZ_DEFAULT_CONFIG__ || {});
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.config);
+    if (!raw) return base;
+    return mergeConfig(base, JSON.parse(raw));
+  } catch {
+    return base;
+  }
+}
+
+function saveConfigToStorage(cfg) {
+  localStorage.setItem(STORAGE_KEYS.config, JSON.stringify(cfg));
+}
+
+function loadSavedInvoices() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.invoices);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(inv => inv && typeof inv === 'object' && inv.id)
+      .sort((a, b) =>
+        String(b.issueDate || '').localeCompare(String(a.issueDate || '')) ||
+        String(b.invoiceNumber || '').localeCompare(String(a.invoiceNumber || ''))
+      );
+  } catch {
+    return [];
+  }
+}
+
+function saveInvoicesToStorage() {
+  invoices.sort((a, b) =>
+    String(b.issueDate || '').localeCompare(String(a.issueDate || '')) ||
+    String(b.invoiceNumber || '').localeCompare(String(a.invoiceNumber || ''))
+  );
+  localStorage.setItem(STORAGE_KEYS.invoices, JSON.stringify(invoices));
+}
+
+function loadSavedPinHash() {
+  try {
+    const h = localStorage.getItem(STORAGE_KEYS.pinHash);
+    if (h && /^[a-f0-9]{64}$/.test(h)) return h;
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_PIN_HASH;
 }
 
 function showToast(msg, isError = false) {
@@ -169,26 +188,16 @@ function monthLabelId(monthKey) {
 function injectAdminDOM() {
   const wrap = document.createElement('div');
   wrap.innerHTML = `
-    <!-- Admin Login Modal -->
+    <!-- Secret Access Code Modal -->
     <div class="adm-backdrop" id="admAuthBackdrop">
       <div class="adm-auth-card">
         <button class="adm-auth-close" type="button" id="admAuthClose">✕</button>
         <div class="adm-logo-mark">MZ</div>
         <h3 style="margin:0 0 6px;font-size:19px;">Panel Kontrol Admin</h3>
-        <p id="admAuthSub" style="margin:0;color:#64748b;font-size:13px;">Masukkan 6 digit kode akses untuk membuka panel.</p>
-
-        <div id="admStepPin">
-          <input class="adm-pin-input" id="admPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
-          <div class="adm-msg" id="admPinMsg"></div>
-          <button class="adm-btn" style="width:100%" type="button" id="admPinSubmit">Buka Panel</button>
-        </div>
-
-        <div id="admStepGoogle" style="display:none;margin-top:14px;">
-          <p style="font-size:13px;color:#475569;margin:0 0 12px;">Kode akses diterima. Lanjutkan masuk dengan akun Google Admin agar data tersimpan aman di server.</p>
-          <div class="adm-msg" id="admGoogleMsg"></div>
-          <button class="adm-btn" style="width:100%;margin-bottom:8px;" type="button" id="admGoogleBtn">🔐 Masuk dengan Google Admin</button>
-          <button class="adm-btn adm-btn-light" style="width:100%;display:none;" type="button" id="admSwitchAcctBtn">Ganti Akun Google</button>
-        </div>
+        <p style="margin:0;color:#64748b;font-size:13px;">Masukkan 6 digit kode akses rahasia.</p>
+        <input class="adm-pin-input" id="admPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+        <div class="adm-msg" id="admPinMsg"></div>
+        <button class="adm-btn" style="width:100%" type="button" id="admPinSubmit">Buka Panel</button>
       </div>
     </div>
 
@@ -200,9 +209,8 @@ function injectAdminDOM() {
           <span>Admin Control Panel</span>
         </div>
         <div class="adm-topbar-actions">
-          <span class="adm-user-email" id="admUserEmail"></span>
           <button class="adm-btn adm-btn-light adm-btn-sm" type="button" id="admClosePanelBtn">← Lihat Website</button>
-          <button class="adm-btn adm-btn-red adm-btn-sm" type="button" id="admLogoutBtn">Keluar</button>
+          <button class="adm-btn adm-btn-red adm-btn-sm" type="button" id="admLockBtn">🔒 Kunci</button>
         </div>
       </div>
 
@@ -455,7 +463,10 @@ function injectAdminDOM() {
                   <label>Peringatan Garansi &amp; Refill (1 baris per poin)</label>
                   <textarea id="cfgRefillAlert" maxlength="900" style="min-height:110px;"></textarea>
                 </div>
-                <button class="adm-btn" type="submit" id="savePageBtn">💾 Simpan &amp; Terapkan Perubahan Halaman</button>
+                <div class="adm-actions-row">
+                  <button class="adm-btn" type="submit" id="savePageBtn">💾 Simpan &amp; Terapkan Perubahan Halaman</button>
+                  <button class="adm-btn adm-btn-light" type="button" id="resetPageDefaultBtn">↺ Kembalikan ke Default</button>
+                </div>
               </div>
             </form>
           </div>
@@ -510,6 +521,18 @@ function injectAdminDOM() {
                 </div>
                 <button class="adm-btn adm-btn-dark" type="submit" id="savePinBtn">🔐 Perbarui Kode Akses</button>
               </form>
+            </div>
+
+            <div class="adm-card">
+              <h3>Backup &amp; Restore Data</h3>
+              <p style="margin:0 0 12px;font-size:13px;color:#555;">Simpan salinan semua pengaturan halaman, kontak, dan riwayat invoice ke file JSON agar mudah dipulihkan atau dipindahkan ke perangkat lain.</p>
+              <div class="adm-actions-row">
+                <button class="adm-btn adm-btn-dark adm-btn-sm" type="button" id="backupJsonBtn">📥 Download Backup JSON</button>
+                <label class="adm-btn adm-btn-light adm-btn-sm" style="cursor:pointer;">
+                  📤 Restore Backup JSON
+                  <input type="file" id="restoreJsonInput" accept="application/json,.json" style="display:none;">
+                </label>
+              </div>
             </div>
           </div>
 
@@ -588,127 +611,19 @@ function renderPackageEditorSkeleton() {
   `).join('');
 }
 
-// ---------------- Data Loading & Sync ----------------
-function mergeConfig(base, remote) {
-  const out = structuredClone(base);
-  if (!remote || typeof remote !== 'object') return out;
-  const strKeys = [
-    'brandName', 'heroBadge', 'heroTitleLead', 'heroTitleHighlight', 'heroTitleEnd',
-    'heroSubtitle', 'whatsappNumber', 'contactEmail', 'instagramHandle', 'businessAddress',
-    'portfolioUrl', 'portfolioTitle', 'portfolioDesc', 'paymentInfo', 'orderSteps',
-    'websiteTerms', 'refillAlert'
-  ];
-  for (const k of strKeys) {
-    if (typeof remote[k] === 'string') out[k] = remote[k];
-  }
-  for (const pk of ['pkgDesain', 'pkgSosmed', 'pkgIklan', 'pkgWebsite']) {
-    if (remote[pk] && typeof remote[pk] === 'object') {
-      out[pk] = {
-        ...out[pk],
-        ...remote[pk],
-        features: Array.isArray(remote[pk].features) ? remote[pk].features.map(String).slice(0, 12) : out[pk].features
-      };
-    }
-  }
-  return out;
-}
-
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-
-async function loadPublicSiteConfig() {
-  try {
-    const snap = await getDoc(doc(db, 'site_config', 'main'));
-    if (snap.exists()) {
-      siteConfigExists = true;
-      siteConfig = mergeConfig(window.__MZ_DEFAULT_CONFIG__, snap.data());
-      window.__MZ_APPLY_CONFIG__(siteConfig);
-    }
-  } catch (error) {
-    try {
-      handleFirestoreError(error, OperationType.GET, 'site_config/main');
-    } catch {
-      // Keep default HTML content visible if offline or rules not yet seeded
-    }
-  }
-}
-
-async function loadAdminPinHash() {
-  if (!isAdminUser(currentUser)) return;
-  try {
-    const snap = await getDoc(doc(db, 'admin_settings', 'security'));
-    if (snap.exists() && typeof snap.data()?.pinHash === 'string') {
-      storedPinHash = snap.data().pinHash;
-    }
-  } catch (error) {
-    try { handleFirestoreError(error, OperationType.GET, 'admin_settings/security'); } catch { /* fallback default */ }
-  }
-}
-
-async function loadInvoices() {
-  if (!isAdminUser(currentUser)) return;
-  const uid = currentUser.uid;
-  try {
-    const q = query(
-      collection(db, 'invoices'),
-      where('ownerId', '==', uid),
-      limit(200)
-    );
-    const snap = await getDocs(q);
-    invoices = snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => String(b.issueDate || '').localeCompare(String(a.issueDate || '')) || String(b.invoiceNumber || '').localeCompare(String(a.invoiceNumber || '')));
-    renderRecap();
-    renderInvoiceTable();
-  } catch (error) {
-    showToast('Gagal memuat daftar invoice.', true);
-    handleFirestoreError(error, OperationType.LIST, 'invoices');
-  }
-}
-
-// ---------------- Auth Flow ----------------
+// ---------------- Secret Trigger & PIN Unlock ----------------
 function openAuthModal() {
-  const bd = document.getElementById('admAuthBackdrop');
-  if (!bd) return;
-  if (pinVerified && isAdminUser(currentUser)) {
+  if (panelUnlocked) {
     openAdminPanel();
     return;
   }
+  const bd = document.getElementById('admAuthBackdrop');
+  if (!bd) return;
   bd.classList.add('open');
   document.getElementById('admPinMsg').textContent = '';
-  document.getElementById('admGoogleMsg').textContent = '';
-  if (pinVerified) {
-    showGoogleStep();
-  } else {
-    document.getElementById('admStepPin').style.display = 'block';
-    document.getElementById('admStepGoogle').style.display = 'none';
-    document.getElementById('admAuthSub').textContent = 'Masukkan 6 digit kode akses untuk membuka panel.';
-    const inp = document.getElementById('admPinInput');
-    inp.value = '';
-    setTimeout(() => inp.focus(), 50);
-  }
-}
-
-function showGoogleStep() {
-  document.getElementById('admStepPin').style.display = 'none';
-  document.getElementById('admStepGoogle').style.display = 'block';
-  document.getElementById('admAuthSub').textContent = 'Verifikasi akun Google Admin';
-  const msg = document.getElementById('admGoogleMsg');
-  const switchBtn = document.getElementById('admSwitchAcctBtn');
-  if (currentUser && !isAdminUser(currentUser)) {
-    msg.textContent = `Akun ${currentUser.email} bukan akun admin.`;
-    switchBtn.style.display = 'block';
-  } else {
-    msg.textContent = '';
-    switchBtn.style.display = 'none';
-  }
+  const inp = document.getElementById('admPinInput');
+  inp.value = '';
+  setTimeout(() => inp.focus(), 50);
 }
 
 async function handlePinSubmit() {
@@ -727,48 +642,19 @@ async function handlePinSubmit() {
     inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
     return;
   }
-  pinVerified = true;
-  if (isAdminUser(currentUser)) {
-    document.getElementById('admAuthBackdrop').classList.remove('open');
-    await openAdminPanel();
-  } else {
-    showGoogleStep();
-  }
+  panelUnlocked = true;
+  document.getElementById('admAuthBackdrop').classList.remove('open');
+  openAdminPanel();
 }
 
-async function handleGoogleLogin() {
-  const msg = document.getElementById('admGoogleMsg');
-  msg.className = 'adm-msg';
-  msg.textContent = '';
-  try {
-    const res = await signInWithPopup(auth, googleProvider);
-    currentUser = res.user;
-    if (!isAdminUser(currentUser)) {
-      msg.textContent = `Akses ditolak untuk ${currentUser.email}. Gunakan akun admin.`;
-      document.getElementById('admSwitchAcctBtn').style.display = 'block';
-      return;
-    }
-    await loadAdminPinHash();
-    document.getElementById('admAuthBackdrop').classList.remove('open');
-    await openAdminPanel();
-  } catch (err) {
-    if (err?.code === 'auth/popup-closed-by-user') {
-      msg.textContent = 'Login dibatalkan.';
-    } else {
-      msg.textContent = 'Gagal masuk Google: ' + (err?.message || 'coba lagi.');
-    }
-  }
-}
-
-async function openAdminPanel() {
+function openAdminPanel() {
   document.getElementById('admOverlay').classList.add('open');
-  document.getElementById('admUserEmail').textContent = currentUser?.email || '';
   document.getElementById('recapMonthPicker').value = currentMonthKey();
   fillPageAndContactForms();
   populatePackagePreset();
   resetInvoiceForm();
-  await loadAdminPinHash();
-  await loadInvoices();
+  renderRecap();
+  renderInvoiceTable();
 }
 
 function switchTab(tabName) {
@@ -776,7 +662,7 @@ function switchTab(tabName) {
   document.querySelectorAll('.adm-pane').forEach(p => p.classList.toggle('active', p.id === `pane-${tabName}`));
 }
 
-// ---------------- Forms: Page & Contacts ----------------
+// ---------------- Forms: Page, Contacts, PIN, Backup ----------------
 function fillPageAndContactForms() {
   const c = siteConfig;
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
@@ -827,9 +713,11 @@ function readPackageFromForm(pk) {
   };
 }
 
-async function persistSiteConfig(nextCfg, buttonEl) {
-  if (!isAdminUser(currentUser)) return showToast('Silakan login sebagai admin.', true);
-  if (buttonEl) buttonEl.disabled = true;
+function persistSiteConfig(nextCfg) {
+  const wa = normalizePhone(nextCfg.whatsappNumber || '6288742748277');
+  if (!/^[0-9]{8,16}$/.test(wa)) {
+    return showToast('Nomor WhatsApp harus 8–16 digit angka (awali 62).', true);
+  }
   const payload = {
     brandName: String(nextCfg.brandName || 'MZ DIGITAL').trim().slice(0, 80),
     heroBadge: String(nextCfg.heroBadge || '').trim().slice(0, 60),
@@ -837,7 +725,7 @@ async function persistSiteConfig(nextCfg, buttonEl) {
     heroTitleHighlight: String(nextCfg.heroTitleHighlight || '').trim().slice(0, 80),
     heroTitleEnd: String(nextCfg.heroTitleEnd || '').trim().slice(0, 120),
     heroSubtitle: String(nextCfg.heroSubtitle || '').trim().slice(0, 320),
-    whatsappNumber: normalizePhone(nextCfg.whatsappNumber || '6288742748277'),
+    whatsappNumber: wa,
     contactEmail: String(nextCfg.contactEmail || '').trim().slice(0, 120),
     instagramHandle: String(nextCfg.instagramHandle || '').trim().replace(/^@/, '').slice(0, 80),
     businessAddress: String(nextCfg.businessAddress || '').trim().slice(0, 200),
@@ -853,39 +741,17 @@ async function persistSiteConfig(nextCfg, buttonEl) {
     pkgIklan: nextCfg.pkgIklan,
     pkgWebsite: nextCfg.pkgWebsite
   };
-  if (!/^[0-9]{8,16}$/.test(payload.whatsappNumber)) {
-    if (buttonEl) buttonEl.disabled = false;
-    return showToast('Nomor WhatsApp harus 8–16 digit angka (awali 62).', true);
-  }
-  const ref = doc(db, 'site_config', 'main');
-  try {
-    if (siteConfigExists) {
-      await updateDoc(ref, { ...payload, updatedAt: serverTimestamp() });
-    } else {
-      await setDoc(ref, {
-        ...payload,
-        ownerId: currentUser.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-      siteConfigExists = true;
-    }
-    siteConfig = mergeConfig(siteConfig, payload);
-    window.__MZ_APPLY_CONFIG__(siteConfig);
-    populatePackagePreset();
-    showToast('✅ Perubahan berhasil disimpan & diterapkan!');
-  } catch (error) {
-    showToast('Gagal menyimpan perubahan.', true);
-    handleFirestoreError(error, siteConfigExists ? OperationType.UPDATE : OperationType.CREATE, 'site_config/main');
-  } finally {
-    if (buttonEl) buttonEl.disabled = false;
-  }
+  siteConfig = mergeConfig(siteConfig, payload);
+  saveConfigToStorage(siteConfig);
+  window.__MZ_APPLY_CONFIG__(siteConfig);
+  populatePackagePreset();
+  showToast('✅ Perubahan berhasil disimpan & diterapkan!');
 }
 
-async function handleSavePage(e) {
+function handleSavePage(e) {
   e.preventDefault();
   const g = id => String(document.getElementById(id)?.value || '');
-  const nextCfg = {
+  persistSiteConfig({
     ...siteConfig,
     brandName: g('cfgBrandName'),
     heroBadge: g('cfgHeroBadge'),
@@ -902,14 +768,13 @@ async function handleSavePage(e) {
     pkgSosmed: readPackageFromForm('pkgSosmed'),
     pkgIklan: readPackageFromForm('pkgIklan'),
     pkgWebsite: readPackageFromForm('pkgWebsite')
-  };
-  await persistSiteConfig(nextCfg, document.getElementById('savePageBtn'));
+  });
 }
 
-async function handleSaveContact(e) {
+function handleSaveContact(e) {
   e.preventDefault();
   const g = id => String(document.getElementById(id)?.value || '');
-  const nextCfg = {
+  persistSiteConfig({
     ...siteConfig,
     whatsappNumber: g('cfgWaNumber'),
     contactEmail: g('cfgContactEmail'),
@@ -917,8 +782,7 @@ async function handleSaveContact(e) {
     businessAddress: g('cfgAddress'),
     portfolioUrl: g('cfgPortfolioUrl'),
     paymentInfo: g('cfgPaymentInfo')
-  };
-  await persistSiteConfig(nextCfg, document.getElementById('saveContactBtn'));
+  });
 }
 
 async function handleChangePin(e) {
@@ -927,32 +791,60 @@ async function handleChangePin(e) {
   const p2 = String(document.getElementById('confirmPinInput').value || '').trim();
   if (!/^[0-9]{6}$/.test(p1)) return showToast('Kode akses harus 6 digit angka.', true);
   if (p1 !== p2) return showToast('Konfirmasi kode akses tidak cocok.', true);
-  const btn = document.getElementById('savePinBtn');
-  btn.disabled = true;
-  try {
-    const newHash = await sha256Hex(PIN_SALT + p1);
-    const ref = doc(db, 'admin_settings', 'security');
-    const existingSnap = await getDoc(ref);
-    if (existingSnap.exists()) {
-      await updateDoc(ref, { pinHash: newHash, updatedAt: serverTimestamp() });
-    } else {
-      await setDoc(ref, {
-        pinHash: newHash,
-        ownerId: currentUser.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
+  const newHash = await sha256Hex(PIN_SALT + p1);
+  storedPinHash = newHash;
+  localStorage.setItem(STORAGE_KEYS.pinHash, newHash);
+  document.getElementById('newPinInput').value = '';
+  document.getElementById('confirmPinInput').value = '';
+  showToast('✅ Kode akses panel berhasil diperbarui!');
+}
+
+function handleBackupJson() {
+  const backup = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    siteConfig,
+    invoices
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `backup-mzdigital-${todayIso()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('✅ Backup JSON berhasil diunduh.');
+}
+
+function handleRestoreJson(e) {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      if (parsed.siteConfig && typeof parsed.siteConfig === 'object') {
+        siteConfig = mergeConfig(window.__MZ_DEFAULT_CONFIG__, parsed.siteConfig);
+        saveConfigToStorage(siteConfig);
+        window.__MZ_APPLY_CONFIG__(siteConfig);
+        fillPageAndContactForms();
+        populatePackagePreset();
+      }
+      if (Array.isArray(parsed.invoices)) {
+        invoices = parsed.invoices.filter(x => x && typeof x === 'object' && x.id);
+        saveInvoicesToStorage();
+      }
+      renderRecap();
+      renderInvoiceTable();
+      showToast('✅ Backup berhasil dipulihkan!');
+    } catch {
+      showToast('File JSON tidak valid.', true);
     }
-    storedPinHash = newHash;
-    document.getElementById('newPinInput').value = '';
-    document.getElementById('confirmPinInput').value = '';
-    showToast('✅ Kode akses panel berhasil diperbarui!');
-  } catch (error) {
-    showToast('Gagal memperbarui kode akses.', true);
-    handleFirestoreError(error, OperationType.WRITE, 'admin_settings/security');
-  } finally {
-    btn.disabled = false;
-  }
+  };
+  reader.readAsText(file);
 }
 
 // ---------------- Invoices CRUD, Print & WhatsApp ----------------
@@ -1025,8 +917,7 @@ function loadInvoiceToForm(inv) {
   document.getElementById('invForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-async function saveInvoice(openPrintAfter = false) {
-  if (!isAdminUser(currentUser)) return showToast('Silakan login sebagai admin.', true);
+function saveInvoice(openPrintAfter = false) {
   const g = id => String(document.getElementById(id)?.value || '').trim();
   const invNum = g('invNumber').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
   const issueDate = g('invIssueDate');
@@ -1060,74 +951,49 @@ async function saveInvoice(openPrintAfter = false) {
     total,
     status: ['lunas', 'dp', 'pending', 'batal'].includes(g('invStatus')) ? g('invStatus') : 'pending',
     paymentMethod: g('invPaymentMethod').slice(0, 80),
-    notes: g('invNotes').slice(0, 600)
+    notes: g('invNotes').slice(0, 600),
+    updatedAt: new Date().toISOString()
   };
 
-  const btn = document.getElementById('invSaveBtn');
-  btn.disabled = true;
-  try {
-    let savedId = editingInvoiceId;
-    if (editingInvoiceId) {
-      await updateDoc(doc(db, 'invoices', editingInvoiceId), {
-        ...payload,
-        updatedAt: serverTimestamp()
-      });
-      showToast(`✅ Invoice ${invNum} diperbarui.`);
-    } else {
-      savedId = `inv_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      await setDoc(doc(db, 'invoices', savedId), {
-        ...payload,
-        ownerId: currentUser.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-      showToast(`✅ Invoice ${invNum} berhasil dibuat!`);
-    }
-    await loadInvoices();
-    resetInvoiceForm();
-    if (openPrintAfter) {
-      const target = invoices.find(x => x.id === savedId);
-      if (target) openPrintPreview(target);
-    }
-  } catch (error) {
-    showToast('Gagal menyimpan invoice.', true);
-    handleFirestoreError(error, editingInvoiceId ? OperationType.UPDATE : OperationType.CREATE, 'invoices');
-  } finally {
-    btn.disabled = false;
+  let savedId = editingInvoiceId;
+  if (editingInvoiceId) {
+    const idx = invoices.findIndex(x => x.id === editingInvoiceId);
+    if (idx !== -1) invoices[idx] = { ...invoices[idx], ...payload };
+    showToast(`✅ Invoice ${invNum} diperbarui.`);
+  } else {
+    savedId = `inv_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    invoices.unshift({ id: savedId, ...payload, createdAt: new Date().toISOString() });
+    showToast(`✅ Invoice ${invNum} berhasil dibuat!`);
+  }
+  saveInvoicesToStorage();
+  renderRecap();
+  renderInvoiceTable();
+  resetInvoiceForm();
+  if (openPrintAfter) {
+    const target = invoices.find(x => x.id === savedId);
+    if (target) openPrintPreview(target);
   }
 }
 
-async function quickUpdateStatus(invId, nextStatus) {
-  if (!isAdminUser(currentUser)) return;
-  try {
-    await updateDoc(doc(db, 'invoices', invId), {
-      status: nextStatus,
-      updatedAt: serverTimestamp()
-    });
-    const found = invoices.find(x => x.id === invId);
-    if (found) found.status = nextStatus;
-    renderRecap();
-    renderInvoiceTable();
-    showToast(`Status diperbarui ke ${statusLabel(nextStatus)}.`);
-  } catch (error) {
-    showToast('Gagal mengubah status.', true);
-    handleFirestoreError(error, OperationType.UPDATE, `invoices/${invId}`);
-  }
+function quickUpdateStatus(invId, nextStatus) {
+  if (!['lunas', 'dp', 'pending', 'batal'].includes(nextStatus)) return;
+  const found = invoices.find(x => x.id === invId);
+  if (!found) return;
+  found.status = nextStatus;
+  found.updatedAt = new Date().toISOString();
+  saveInvoicesToStorage();
+  renderRecap();
+  renderInvoiceTable();
+  showToast(`Status diperbarui ke ${statusLabel(nextStatus)}.`);
 }
 
-async function deleteInvoice(invId) {
-  if (!isAdminUser(currentUser)) return;
-  try {
-    await deleteDoc(doc(db, 'invoices', invId));
-    invoices = invoices.filter(x => x.id !== invId);
-    pendingDeleteId = null;
-    renderRecap();
-    renderInvoiceTable();
-    showToast('Invoice berhasil dihapus.');
-  } catch (error) {
-    showToast('Gagal menghapus invoice.', true);
-    handleFirestoreError(error, OperationType.DELETE, `invoices/${invId}`);
-  }
+function deleteInvoice(invId) {
+  invoices = invoices.filter(x => x.id !== invId);
+  pendingDeleteId = null;
+  saveInvoicesToStorage();
+  renderRecap();
+  renderInvoiceTable();
+  showToast('Invoice berhasil dihapus.');
 }
 
 function buildWaInvoiceLink(inv) {
@@ -1403,7 +1269,27 @@ function exportRecapCsv() {
 
 // ---------------- Event Bindings ----------------
 function bindUIEvents() {
-  document.getElementById('openAdminBtn')?.addEventListener('click', openAuthModal);
+  // Secret trigger #1: Tap/click 5x on footer copyright text
+  const secretEl = document.getElementById('footerCopy');
+  secretEl?.addEventListener('click', () => {
+    secretTapCount++;
+    clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1800);
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      clearTimeout(secretTapTimer);
+      openAuthModal();
+    }
+  });
+
+  // Secret trigger #2: Keyboard shortcut Ctrl + Shift + A
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      openAuthModal();
+    }
+  });
+
   document.getElementById('admAuthClose')?.addEventListener('click', () => {
     document.getElementById('admAuthBackdrop').classList.remove('open');
   });
@@ -1411,20 +1297,14 @@ function bindUIEvents() {
   document.getElementById('admPinInput')?.addEventListener('keydown', e => {
     if (e.key === 'Enter') handlePinSubmit();
   });
-  document.getElementById('admGoogleBtn')?.addEventListener('click', handleGoogleLogin);
-  document.getElementById('admSwitchAcctBtn')?.addEventListener('click', async () => {
-    await signOut(auth);
-    await handleGoogleLogin();
-  });
 
   document.getElementById('admClosePanelBtn')?.addEventListener('click', () => {
     document.getElementById('admOverlay').classList.remove('open');
   });
-  document.getElementById('admLogoutBtn')?.addEventListener('click', async () => {
-    pinVerified = false;
-    await signOut(auth);
+  document.getElementById('admLockBtn')?.addEventListener('click', () => {
+    panelUnlocked = false;
     document.getElementById('admOverlay').classList.remove('open');
-    showToast('Anda telah keluar dari panel admin.');
+    showToast('Panel admin dikunci kembali.');
   });
 
   document.querySelectorAll('.adm-tab').forEach(btn => {
@@ -1471,10 +1351,19 @@ function bindUIEvents() {
   document.getElementById('invFilterStatus')?.addEventListener('change', renderInvoiceTable);
 
   document.getElementById('pageConfigForm')?.addEventListener('submit', handleSavePage);
+  document.getElementById('resetPageDefaultBtn')?.addEventListener('click', () => {
+    localStorage.removeItem(STORAGE_KEYS.config);
+    siteConfig = structuredClone(window.__MZ_DEFAULT_CONFIG__ || {});
+    window.__MZ_APPLY_CONFIG__(siteConfig);
+    fillPageAndContactForms();
+    populatePackagePreset();
+    showToast('Tampilan dikembalikan ke pengaturan awal.');
+  });
   document.getElementById('contactForm')?.addEventListener('submit', handleSaveContact);
   document.getElementById('changePinForm')?.addEventListener('submit', handleChangePin);
+  document.getElementById('backupJsonBtn')?.addEventListener('click', handleBackupJson);
+  document.getElementById('restoreJsonInput')?.addEventListener('change', handleRestoreJson);
 
-  // Delegated actions for both Recap and Invoice tables
   ['recapTableBody', 'invTableBody'].forEach(tbodyId => {
     const tbody = document.getElementById(tbodyId);
     tbody?.addEventListener('click', e => {
@@ -1496,7 +1385,6 @@ function bindUIEvents() {
     });
   });
 
-  // Printable preview toolbar
   document.getElementById('invPrintCloseBtn')?.addEventListener('click', () => {
     document.getElementById('invPrintBackdrop').classList.remove('open');
   });
@@ -1515,29 +1403,7 @@ function bindUIEvents() {
 }
 
 // ---------------- Bootstrap ----------------
-async function bootstrap() {
-  injectAdminDOM();
-  try {
-    const cfg = await fetch('/firebase-applet-config.json', { cache: 'no-store' }).then(r => r.json());
-    app = getApps().length ? getApp() : initializeApp(cfg);
-    auth = getAuth(app);
-    db = getFirestore(app, cfg.firestoreDatabaseId);
-    googleProvider = new GoogleAuthProvider();
-    googleProvider.setCustomParameters({ prompt: 'select_account' });
-
-    testConnection();
-    await loadPublicSiteConfig();
-
-    onAuthStateChanged(auth, async user => {
-      currentUser = user;
-      authReady = true;
-      if (isAdminUser(user)) {
-        await loadAdminPinHash();
-      }
-    });
-  } catch (error) {
-    console.error('Firebase init error:', error);
-  }
+injectAdminDOM();
+if (localStorage.getItem(STORAGE_KEYS.config)) {
+  window.__MZ_APPLY_CONFIG__(siteConfig);
 }
-
-bootstrap();
